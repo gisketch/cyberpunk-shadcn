@@ -1,0 +1,34 @@
+---
+title: Chat Box
+description: Full agentic chat surface composing bubbles, tool calls, markdown, and command input
+---
+
+# Chat Box
+
+Block composition of the chat primitives: header with status chip, scrollable transcript rendering user bubbles, assistant markdown, and tool-call cards, plus the command input bar — all painted over a tactical OLED grid.
+
+<ComponentPreview name="chat-box-demo" />
+
+## Installation
+
+<ComponentInstall name="chat-box" />
+
+## Usage
+
+```tsx
+import { ChatBox } from "@/registry/blocks/chat-box"
+
+export function Example() {
+  return <ChatBox title="Main_Comms_Array" />
+}
+```
+
+## Composition
+
+Built from:
+
+- `chat-bubble` — alignment + scanlines
+- `chat-typography` — markdown rendering
+- `tool-call-card` — agent tool telemetry
+- `chat-input` — command bar
+- `card` — shell for `ToolCallCard`

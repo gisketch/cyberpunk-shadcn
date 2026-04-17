@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spectre OS - Component Showcase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b1ed00",
+                        "background": "#0e0e0e",
+                        "tertiary-dim": "#dbdfef",
+                        "surface": "#0e0e0e",
+                        "inverse-on-surface": "#555555",
+                        "on-primary-container": "#445d00",
+                        "surface-container-high": "#1f1f1f",
+                        "primary": "#eaffb8",
+                        "on-error": "#450900",
+                        "primary-fixed": "#bdfc00",
+                        "surface-container": "#191919",
+                        "primary-container": "#bdfc00",
+                        "on-secondary-fixed": "#3d3f44",
+                        "outline-variant": "#484848",
+                        "secondary": "#e2e2e8",
+                        "on-tertiary-container": "#525763",
+                        "secondary-fixed": "#e2e2e8",
+                        "error-dim": "#d53d18",
+                        "surface-container-low": "#131313",
+                        "on-secondary-container": "#cfd0d6",
+                        "secondary-fixed-dim": "#d3d4da",
+                        "inverse-surface": "#f9f9f9",
+                        "on-tertiary": "#5a5f6c",
+                        "surface-container-lowest": "#000000",
+                        "on-secondary": "#505257",
+                        "on-surface": "#ffffff",
+                        "secondary-container": "#45474c",
+                        "primary-dim": "#b1ed00",
+                        "on-primary-fixed-variant": "#4c6800",
+                        "on-error-container": "#ffd2c8",
+                        "secondary-dim": "#d3d4da",
+                        "on-background": "#ffffff",
+                        "surface-dim": "#0e0e0e",
+                        "surface-tint": "#eaffb8",
+                        "error": "#ff7351",
+                        "tertiary": "#f9f9ff",
+                        "on-primary": "#4b6600",
+                        "surface-bright": "#2c2c2c",
+                        "error-container": "#b92902",
+                        "on-primary-fixed": "#354900",
+                        "outline": "#757575",
+                        "tertiary-fixed-dim": "#dbdfef",
+                        "on-secondary-fixed-variant": "#5a5b61",
+                        "surface-container-highest": "#262626",
+                        "tertiary-container": "#e6ebfa",
+                        "on-tertiary-fixed-variant": "#5e626f",
+                        "tertiary-fixed": "#e9edfd",
+                        "inverse-primary": "#4c6800",
+                        "surface-variant": "#262626",
+                        "on-tertiary-fixed": "#414652",
+                        "on-surface-variant": "#ababab",
+                        "tactical-amber": "#FFB300",
+                        "tactical-red": "#FF3333"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "monospace"]
+                    },
+                    "backgroundImage": {
+                        'scanline': 'linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2))',
+                        'tactical-grid': 'linear-gradient(to right, rgba(72, 72, 72, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(72, 72, 72, 0.05) 1px, transparent 1px)'
+                    },
+                    "backgroundSize": {
+                        'scanline': '100% 4px',
+                        'tactical-grid': '24px 24px'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .clip-br-45 { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+        .clip-tl-45 { clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px); }
+        .clip-both-45 { clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+        .glow-primary { box-shadow: 0 0 24px rgba(191, 255, 0, 0.05); }
+        .bracket-border { position: relative; }
+        .bracket-border::before, .bracket-border::after { content: ''; position: absolute; width: 8px; height: 8px; border: 1px solid var(--tw-color-primary); }
+        .bracket-border::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+        .bracket-border::after { bottom: 0; right: 0; border-left: none; border-top: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- Top Navigation (Generated from JSON) -->
+<header class="flex justify-between items-center w-full px-6 h-14 bg-black/90 backdrop-blur-md sticky top-0 z-50 border-b border-zinc-800/50 shadow-[0_0_15px_rgba(191,255,0,0.05)]">
+<div class="flex items-center gap-4">
+<span class="text-[#BFFF00] font-black tracking-[0.2em] italic font-headline">SPECTRE_OS_V.2.04</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:flex items-center">
+<span class="material-symbols-outlined text-zinc-500 absolute left-3 text-sm">search</span>
+<input class="bg-surface-container border-b border-outline-variant focus:border-primary text-xs font-label tracking-widest text-on-surface py-1 pl-8 pr-4 w-64 outline-none transition-colors" placeholder="QUERY_DATABASE..." type="text"/>
+</div>
+<div class="flex gap-4">
+<button class="text-zinc-500 hover:text-[#BFFF00] transition-colors"><span class="material-symbols-outlined">notifications_active</span></button>
+<button class="text-zinc-500 hover:text-[#BFFF00] transition-colors"><span class="material-symbols-outlined">settings</span></button>
+<button class="text-zinc-500 hover:text-[#BFFF00] transition-colors"><span class="material-symbols-outlined">terminal</span></button>
+</div>
+<div class="w-8 h-8 bg-surface-container-high clip-both-45 border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-xs text-primary">person</span>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-3.5rem)]">
+<!-- Side Navigation (Generated from JSON) -->
+<nav class="hidden md:flex flex-col w-64 bg-[#0e0e0e] border-r border-zinc-800/30 flex-shrink-0 relative z-40">
+<div class="p-6 pb-2 border-b border-zinc-800/30 bg-[#131313]">
+<h2 class="text-[#BFFF00] font-bold font-headline tracking-widest">STRATCOM</h2>
+<p class="text-[10px] text-on-surface-variant font-label tracking-widest mt-1">SECTOR 7-G</p>
+<button class="mt-4 w-full bg-primary/10 text-primary border border-primary/30 py-2 text-xs font-headline tracking-widest hover:bg-primary hover:text-black transition-colors clip-both-45 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">satellite_alt</span> INITIATE_UPLINK
+                </button>
+</div>
+<div class="flex-1 py-4 flex flex-col gap-1 overflow-y-auto">
+<a class="text-zinc-400 flex items-center gap-3 px-6 py-3 hover:bg-zinc-800/50 hover:text-white transition-colors font-label text-[10px] tracking-widest" href="#">
+<span class="material-symbols-outlined text-base">grid_view</span> DASHBOARD
+                </a>
+<a class="text-zinc-400 flex items-center gap-3 px-6 py-3 hover:bg-zinc-800/50 hover:text-white transition-colors font-label text-[10px] tracking-widest" href="#">
+<span class="material-symbols-outlined text-base">rss_feed</span> INTEL_FEED
+                </a>
+<a class="text-zinc-400 flex items-center gap-3 px-6 py-3 hover:bg-zinc-800/50 hover:text-white transition-colors font-label text-[10px] tracking-widest" href="#">
+<span class="material-symbols-outlined text-base">explore</span> MAP_TACTICAL
+                </a>
+<a class="text-zinc-400 flex items-center gap-3 px-6 py-3 hover:bg-zinc-800/50 hover:text-white transition-colors font-label text-[10px] tracking-widest" href="#">
+<span class="material-symbols-outlined text-base">folder_open</span> ARCHIVE
+                </a>
+<a class="bg-[#BFFF00] text-black font-bold flex items-center gap-3 px-6 py-3 clip-br-45 font-label text-[10px] tracking-widest relative" href="#">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-black"></div>
+<span class="material-symbols-outlined text-base">analytics</span> SYSTEM_LOGS
+                </a>
+</div>
+<div class="p-4 border-t border-zinc-800/30 flex flex-col gap-2">
+<a class="text-zinc-500 hover:text-white flex items-center gap-3 px-2 py-2 font-label text-[10px] tracking-widest transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help_center</span> SUPPORT
+                </a>
+<a class="text-zinc-500 hover:text-error flex items-center gap-3 px-2 py-2 font-label text-[10px] tracking-widest transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">lock</span> LOCK_OS
+                </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-tactical-grid bg-tactical-grid p-6 relative">
+<!-- Scanline Overlay -->
+<div class="fixed inset-0 pointer-events-none bg-scanline bg-scanline opacity-[0.03] z-50"></div>
+<div class="max-w-7xl mx-auto space-y-12">
+<!-- Page Header -->
+<div class="flex justify-between items-end border-b border-outline-variant/30 pb-4">
+<div>
+<div class="text-primary font-label text-xs tracking-widest mb-2 flex items-center gap-2">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                            UI_COMPONENT_SHOWCASE
+                        </div>
+<h1 class="text-4xl font-headline font-bold tracking-tighter uppercase">System Logs &amp; Components</h1>
+</div>
+<div class="text-right text-on-surface-variant font-label text-[10px] tracking-widest">
+                        SYS.TIME: <span class="text-on-surface">14:52:03.44Z</span><br/>
+                        STATUS: <span class="text-primary">NOMINAL</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Tactical Alerts Section (Spans 8 cols) -->
+<section class="lg:col-span-8 space-y-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-sm">warning</span>
+<h2 class="text-sm font-headline tracking-widest text-on-surface uppercase">Tactical Alerts</h2>
+</div>
+<!-- Alert: Normal -->
+<div class="bg-surface-container-high border border-outline-variant/30 clip-br-45 p-4 flex gap-4 relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary">info</span>
+</div>
+<div class="flex-1">
+<h3 class="font-headline text-sm font-bold text-on-surface tracking-tight uppercase mb-1">System Update Available</h3>
+<p class="text-xs text-on-surface-variant font-body">Patch v2.04.1 ready for deployment. Non-critical telemetry updates included.</p>
+</div>
+<div class="flex items-start gap-2">
+<button class="text-xs font-label text-on-surface-variant hover:text-on-surface px-2 py-1 border border-transparent hover:border-outline-variant transition-all">DISMISS</button>
+</div>
+</div>
+<!-- Alert: Warning -->
+<div class="bg-surface-container-high border border-tactical-amber/30 clip-br-45 p-4 flex gap-4 relative overflow-hidden group">
+<div class="absolute inset-0 bg-tactical-amber/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tactical-amber"></div>
+<div class="mt-1">
+<span class="material-symbols-outlined text-tactical-amber">warning</span>
+</div>
+<div class="flex-1 z-10">
+<h3 class="font-headline text-sm font-bold text-tactical-amber tracking-tight uppercase mb-1">Signal Degradation Detected</h3>
+<p class="text-xs text-on-surface-variant font-body">Sector 4 communications array experiencing 14% packet loss. Rerouting recommended.</p>
+</div>
+<div class="flex flex-col gap-2 z-10 items-end">
+<button class="text-[10px] font-label bg-tactical-amber/10 text-tactical-amber border border-tactical-amber/50 px-3 py-1 hover:bg-tactical-amber hover:text-black transition-colors clip-br-45">RESOLVE</button>
+<button class="text-[10px] font-label text-on-surface-variant hover:text-on-surface px-2 py-1">DISMISS</button>
+</div>
+</div>
+<!-- Alert: Critical -->
+<div class="bg-surface-container-high border border-tactical-red/50 clip-tl-45 p-4 flex gap-4 relative overflow-hidden group shadow-[0_0_15px_rgba(255,51,51,0.1)]">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNDBMMDAgMEw0MCAwaC0yMEw0MCAyMHYyMEgwWiIgZmlsbD0icmdiYSgyNTUsNTEsNTEsMC4wMikiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg==')] opacity-50"></div>
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tactical-red animate-pulse"></div>
+<div class="mt-1 z-10">
+<span class="material-symbols-outlined text-tactical-red animate-pulse">gpp_bad</span>
+</div>
+<div class="flex-1 z-10">
+<h3 class="font-headline text-sm font-bold text-tactical-red tracking-tight uppercase mb-1 flex items-center gap-2">
+                                    Breach Detected <span class="text-[10px] bg-tactical-red text-black px-1 font-label">CRITICAL</span>
+</h3>
+<p class="text-xs text-on-surface-variant font-body mb-2">Unauthorized access attempt logged at Node Alpha-7. Firewall integrity compromised.</p>
+<div class="bg-black/50 p-2 border border-tactical-red/20 font-label text-[10px] text-tactical-red/80 tracking-widest">
+                                    &gt; IP_SRC: 192.168.0.UNKNOWN<br/>
+                                    &gt; PROTOCOL: TCP/IP_FORCE
+                                </div>
+</div>
+<div class="flex flex-col gap-2 z-10 items-end">
+<button class="text-[10px] font-label bg-tactical-red text-black border border-tactical-red px-4 py-2 hover:bg-tactical-red/80 hover:text-white transition-colors clip-both-45 font-bold tracking-widest shadow-[0_0_10px_rgba(255,51,51,0.4)]">LOCKDOWN</button>
+</div>
+</div>
+</section>
+<!-- Advanced Comboboxes (Spans 4 cols) -->
+<section class="lg:col-span-4 space-y-6">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-sm">tune</span>
+<h2 class="text-sm font-headline tracking-widest text-on-surface uppercase">Input Selectors</h2>
+</div>
+<!-- Target Selector -->
+<div class="bg-surface-container-low p-4 border-l border-outline-variant/30 bracket-border">
+<label class="block text-[10px] font-label text-primary tracking-widest mb-2 uppercase">Target Selector</label>
+<div class="relative">
+<div class="flex items-center bg-surface-container border-b border-outline-variant focus-within:border-primary px-3 py-2 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-sm mr-2">my_location</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body text-on-surface w-full p-0" placeholder="Select Target..." type="text" value="Sector 7"/>
+<span class="material-symbols-outlined text-on-surface-variant text-sm cursor-pointer">arrow_drop_down</span>
+</div>
+<!-- Dropdown Mock -->
+<div class="absolute top-full left-0 right-0 mt-1 bg-surface-container border border-outline-variant/50 z-20 shadow-lg">
+<div class="p-2 border-b border-outline-variant/20 flex items-center justify-between hover:bg-surface-container-high cursor-pointer">
+<span class="text-xs font-body text-on-surface">Sector 7</span>
+<span class="text-[10px] font-label text-primary">ACTIVE</span>
+</div>
+<div class="p-2 border-b border-outline-variant/20 flex items-center justify-between hover:bg-surface-container-high cursor-pointer text-on-surface-variant">
+<span class="text-xs font-body">Sector 8</span>
+<span class="text-[10px] font-label">OFFLINE</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Multi-Select Protocol -->
+<div class="bg-surface-container-low p-4 border-l border-outline-variant/30 bracket-border mt-12">
+<label class="block text-[10px] font-label text-primary tracking-widest mb-2 uppercase">Protocol Filter</label>
+<div class="bg-surface-container border-b border-outline-variant p-2 flex flex-wrap gap-2">
+<div class="bg-surface-container-high border border-outline-variant/50 px-2 py-1 flex items-center gap-1 clip-br-45">
+<span class="text-[10px] font-label text-on-surface tracking-widest">TCP</span>
+<span class="material-symbols-outlined text-[10px] text-on-surface-variant hover:text-error cursor-pointer">close</span>
+</div>
+<div class="bg-surface-container-high border border-outline-variant/50 px-2 py-1 flex items-center gap-1 clip-br-45">
+<span class="text-[10px] font-label text-on-surface tracking-widest">UDP</span>
+<span class="material-symbols-outlined text-[10px] text-on-surface-variant hover:text-error cursor-pointer">close</span>
+</div>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-label text-on-surface p-0 w-20" placeholder="Add..." type="text"/>
+</div>
+</div>
+<!-- Signal Filter Toggle -->
+<div class="bg-surface-container-low p-4 border-l border-outline-variant/30 bracket-border mt-6">
+<label class="block text-[10px] font-label text-primary tracking-widest mb-2 uppercase">Bandwidth Mode</label>
+<div class="flex bg-surface-container border border-outline-variant/50 p-1">
+<button class="flex-1 py-1 text-[10px] font-label tracking-widest bg-primary text-black">NARROW</button>
+<button class="flex-1 py-1 text-[10px] font-label tracking-widest text-on-surface-variant hover:bg-surface-container-high">WIDE</button>
+<button class="flex-1 py-1 text-[10px] font-label tracking-widest text-on-surface-variant hover:bg-surface-container-high">FULL</button>
+</div>
+</div>
+</section>
+<!-- Kinetic Accordions (Spans 12 cols) -->
+<section class="lg:col-span-12 space-y-6 mt-8">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-sm">layers</span>
+<h2 class="text-sm font-headline tracking-widest text-on-surface uppercase">Data Modules</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Accordion 1 (Expanded) -->
+<div class="bg-surface-container border border-outline-variant/30 clip-tl-45 glow-primary transition-all">
+<!-- Header -->
+<div class="flex justify-between items-center p-4 border-b border-outline-variant/20 bg-surface-container-high cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary group-hover:animate-pulse">radar</span>
+<h3 class="font-headline text-sm font-bold text-on-surface tracking-widest uppercase">Sector 7 Telemetry</h3>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-label text-primary tracking-widest border border-primary/30 px-1">LIVE</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform transform rotate-180">expand_more</span>
+</div>
+</div>
+<!-- Content -->
+<div class="p-4 bg-surface-container-low text-xs font-label">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<div class="flex justify-between border-b border-outline-variant/20 pb-1">
+<span class="text-on-surface-variant">LAT/LONG</span>
+<span class="text-on-surface">34.0522° N, 118.2437° W</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/20 pb-1">
+<span class="text-on-surface-variant">ELEVATION</span>
+<span class="text-on-surface">284M AMSL</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/20 pb-1">
+<span class="text-on-surface-variant">THREAT_LEVEL</span>
+<span class="text-primary">LOW</span>
+</div>
+</div>
+<div class="relative h-24 bg-black border border-outline-variant/30 overflow-hidden group">
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTEwIDBMMCAwTDAgMTBMMTAgMTBMMTAgMFpNMSAxbThsMG0wIDhsLTggMG0wLThsMCA4IiBmaWxsPSJyZ2JhKDcxLCAxMTcsIDAsIDAuMikiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg==')] opacity-30"></div>
+<div class="absolute w-full h-[1px] bg-primary/50 top-1/2 left-0 group-hover:animate-[ping_2s_ease-in-out_infinite]"></div>
+<div class="absolute w-[1px] h-full bg-primary/50 top-0 left-1/2"></div>
+<div class="absolute top-1/2 left-1/2 w-2 h-2 bg-primary rounded-full transform -translate-x-1/2 -translate-y-1/2 animate-pulse"></div>
+<span class="absolute bottom-1 right-1 text-[8px] text-primary/50 font-label">MAP_OVERLAY</span>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/20 flex justify-end">
+<button class="text-[10px] font-label text-primary hover:text-black hover:bg-primary border border-primary/50 px-3 py-1 transition-colors clip-br-45">EXPORT_DATA</button>
+</div>
+</div>
+</div>
+<!-- Accordion 2 (Collapsed) -->
+<div class="bg-surface-container border border-outline-variant/30 clip-tl-45 opacity-70 hover:opacity-100 transition-all">
+<div class="flex justify-between items-center p-4 bg-surface-container-high cursor-pointer group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">memory</span>
+<h3 class="font-headline text-sm font-bold text-on-surface-variant group-hover:text-on-surface tracking-widest uppercase transition-colors">Hardware Config</h3>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] font-label text-on-surface-variant tracking-widest">IDLE</span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>

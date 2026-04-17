@@ -1,0 +1,34 @@
+---
+title: Tooltip
+description: Popover hint anchored to trigger
+---
+
+# Tooltip
+
+HUD-style tooltip built on Base UI Tooltip primitive: `surface-panel-strong` popper with outline, rotated-square tactical pointer, and uppercase Space Grotesk label typography in `brand-core`.
+
+<ComponentPreview name="tooltip-demo" />
+
+## Installation
+
+<ComponentInstall name="tooltip" />
+
+## Usage
+
+Wrap your app with `<TooltipProvider>` (already in root layout), then use:
+
+```tsx
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<Button>Hover</Button>} />
+      <TooltipContent>Helpful hint</TooltipContent>
+    </Tooltip>
+  )
+}
+```
+
+Uses `render` prop pattern, not `asChild`.

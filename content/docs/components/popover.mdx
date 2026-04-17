@@ -1,0 +1,42 @@
+---
+title: Popover
+description: Floating panel anchored to a trigger built on Base UI Popover
+---
+
+# Popover
+
+A tactical popover panel with scanlines, diagonal clip, and a brand-core top border. Built on Base UI `Popover`. Use as the container for date pickers, menus, or any anchored floating UI.
+
+## Installation
+
+<ComponentInstall name="popover" />
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="outline">Open</Button>} />
+      <PopoverContent>
+        Floating tactical content.
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
+
+## Parts
+
+- `Popover` — Root state container.
+- `PopoverTrigger` — Element that toggles the popover. Use `render` to compose with a custom button.
+- `PopoverContent` — Styled floating panel (includes positioner + portal).
+- `PopoverClose` — Optional explicit close trigger.
+- `PopoverAnchor` — Optional anchor to position the popover against a different element than the trigger.

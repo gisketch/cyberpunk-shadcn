@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kinetic Observer OS - Agentic Chat Showcase</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#5e626f",
+                    "secondary-dim": "#d3d4da",
+                    "surface-container": "#191919",
+                    "on-primary-container": "#445d00",
+                    "inverse-on-surface": "#555555",
+                    "secondary": "#e2e2e8",
+                    "primary-container": "#bdfc00",
+                    "surface-variant": "#262626",
+                    "on-tertiary": "#5a5f6c",
+                    "surface-container-low": "#131313",
+                    "on-secondary-container": "#cfd0d6",
+                    "on-background": "#ffffff",
+                    "on-secondary-fixed": "#3d3f44",
+                    "on-error-container": "#ffd2c8",
+                    "inverse-surface": "#f9f9f9",
+                    "primary-fixed": "#bdfc00",
+                    "on-surface": "#ffffff",
+                    "surface-container-high": "#1f1f1f",
+                    "background": "#0e0e0e",
+                    "on-error": "#450900",
+                    "inverse-primary": "#4c6800",
+                    "tertiary": "#f9f9ff",
+                    "error-container": "#b92902",
+                    "tertiary-container": "#e6ebfa",
+                    "surface-tint": "#eaffb8",
+                    "secondary-container": "#45474c",
+                    "on-primary-fixed": "#354900",
+                    "on-tertiary-fixed": "#414652",
+                    "error": "#ff7351",
+                    "surface-bright": "#2c2c2c",
+                    "on-primary": "#4b6600",
+                    "surface": "#0e0e0e",
+                    "primary-fixed-dim": "#b1ed00",
+                    "outline-variant": "#484848",
+                    "primary": "#eaffb8",
+                    "on-secondary-fixed-variant": "#5a5b61",
+                    "on-tertiary-container": "#525763",
+                    "tertiary-fixed-dim": "#dbdfef",
+                    "surface-container-lowest": "#000000",
+                    "on-primary-fixed-variant": "#4c6800",
+                    "outline": "#757575",
+                    "surface-dim": "#0e0e0e",
+                    "on-surface-variant": "#ababab",
+                    "primary-dim": "#b1ed00",
+                    "on-secondary": "#505257",
+                    "tertiary-dim": "#dbdfef",
+                    "secondary-fixed-dim": "#d3d4da",
+                    "error-dim": "#d53d18",
+                    "secondary-fixed": "#e2e2e8",
+                    "tertiary-fixed": "#e9edfd",
+                    "surface-container-highest": "#262626"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "0px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk", "sans-serif"],
+                    "body": ["Inter", "sans-serif"],
+                    "label": ["Space Grotesk", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Kinetic Observer OS Specific Styles */
+        body {
+            background-color: #000000; /* Absolute OLED base */
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 1px, rgba(255,255,255,0.03) 2px);
+            background-size: 100% 2px;
+        }
+
+        /* Diagonal Cut Utilities */
+        .clip-top-right { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+        .clip-bottom-left { clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+        .clip-diagonal { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+
+        .btn-primary-clip { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #484848; }
+        ::-webkit-scrollbar-thumb:hover { background: #b1ed00; }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+        .font-label { font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; }
+
+        /* Effects */
+        .glow-primary { box-shadow: 0 0 24px rgba(191, 255, 0, 0.05); }
+
+        /* Tactical Grid Background */
+        .tactical-grid {
+            background-image:
+                linear-gradient(rgba(72, 72, 72, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(72, 72, 72, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Bracketed Input */
+        .bracket-input {
+            position: relative;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #757575;
+            color: #ffffff;
+            outline: none;
+            width: 100%;
+        }
+        .bracket-input:focus { border-bottom: 2px solid #eaffb8; }
+        .bracket-input::before, .bracket-input::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            width: 1px;
+            height: 6px;
+            background-color: #757575;
+        }
+        .bracket-input::before { left: 0; }
+        .bracket-input::after { right: 0; }
+        .bracket-input:focus::before, .bracket-input:focus::after { background-color: #eaffb8; }
+
+        /* Code Block Styling */
+        pre { background-color: #000000; border: 1px solid rgba(72, 72, 72, 0.3); padding: 1rem; color: #ababab; overflow-x: auto; }
+        code { font-family: monospace; color: #eaffb8; }
+
+        /* Custom Kinetic Loader */
+        .kinetic-loader { width: 100%; height: 2px; background: rgba(72,72,72,0.3); position: relative; overflow: hidden; margin-top: 8px;}
+        .kinetic-loader::after {
+            content: ''; position: absolute; top: 0; left: 0; height: 100%; width: 30%; background: #eaffb8;
+            /* Simple static visual for loader since animations are forbidden, relying on CSS to look "active" */
+            box-shadow: 0 0 10px #eaffb8;
+        }
+
+        /* AI Scanlines Effect */
+        .ai-scanlines { position: relative; z-index: 1; }
+        .ai-scanlines::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.2) 2px, rgba(0, 0, 0, 0.2) 4px);
+            z-index: 10;
+            border-radius: inherit;
+            clip-path: inherit;
+        }
+
+        /* HUD Hover Badges */
+        .msg-bubble-group { position: relative; }
+        .hud-badge {
+            position: absolute;
+            top: -12px;
+            right: -12px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            z-index: 20;
+            background: #bdfc00;
+            color: #000;
+            padding: 2px 6px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
+        }
+        .hud-badge.user { background: #555555; color: #fff; right: auto; left: -12px; }
+        .msg-bubble-group:hover .hud-badge { opacity: 1; animation: glitch-flicker 0.4s linear infinite; }
+
+        @keyframes glitch-flicker {
+            0% { opacity: 1; transform: translate(0) }
+            20% { opacity: 0.8; transform: translate(-1px, 1px) }
+            40% { opacity: 1; transform: translate(1px, -1px) }
+            60% { opacity: 0.9; transform: translate(0) }
+            80% { opacity: 1; transform: translate(1px, 1px) }
+            100% { opacity: 1; transform: translate(0) }
+        }
+
+        /* Markdown Styles */
+        .markdown-body h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; color: #eaffb8; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid rgba(191,255,0,0.3); margin-top: 1rem; margin-bottom: 0.5rem; padding-bottom: 0.25rem; }
+        .markdown-body h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: #bdfc00; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .markdown-body h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.125rem; font-weight: 700; color: #b1ed00; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .markdown-body p { margin-bottom: 1rem; line-height: 1.6; }
+        .markdown-body strong { color: #ffffff; font-weight: 600; }
+        .markdown-body em { color: #eaffb8; font-style: italic; }
+        .markdown-body ul { list-style-type: square; padding-left: 1.5rem; margin-bottom: 1rem; color: #cfd0d6; }
+        .markdown-body ol { list-style-type: decimal-leading-zero; padding-left: 1.5rem; margin-bottom: 1rem; color: #cfd0d6; font-family: 'Space Grotesk', sans-serif; }
+        .markdown-body li { margin-bottom: 0.25rem; }
+        .markdown-body blockquote { border-left: 4px solid #bdfc00; background: rgba(191,255,0,0.05); padding: 0.5rem 1rem; margin-bottom: 1rem; font-style: italic; color: #e2e2e8; position: relative; }
+        .markdown-body blockquote::before { content: ''; position: absolute; top: 0; right: 0; width: 10px; height: 10px; border-top: 2px solid #bdfc00; border-right: 2px solid #bdfc00; }
+        .markdown-body blockquote::after { content: ''; position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-bottom: 2px solid #bdfc00; border-right: 2px solid #bdfc00; }
+        .markdown-body code { background: #000; color: #bdfc00; padding: 0.125rem 0.25rem; font-family: monospace; font-size: 0.85em; border: 1px solid rgba(191,255,0,0.3); }
+        .markdown-body pre { background: #000; border: 1px solid rgba(117,117,117,0.3); padding: 1rem; color: #ababab; overflow-x: auto; margin-bottom: 1rem; }
+        .markdown-body pre code { background: transparent; padding: 0; border: none; color: inherit; }
+        .markdown-body hr { border: none; border-top: 1px dashed rgba(117,117,117,0.5); margin: 1.5rem 0; }
+        .markdown-body table { width: 100%; border-collapse: separate; border-spacing: 0 4px; margin-bottom: 1rem; }
+        .markdown-body th { background: #262626; color: #bdfc00; font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.1em; padding: 0.5rem; text-align: left; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%); }
+        .markdown-body td { background: rgba(38,38,38,0.5); padding: 0.5rem; font-size: 0.875rem; border-bottom: 1px solid #484848; }
+    </style>
+</head>
+<body class="tactical-grid">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#131313] border-b border-[#484848]/15 flat no shadows glow-primary-5 text-[#BFFF00] font-['Space_Grotesk'] tracking-tighter uppercase font-bold text-xl font-black text-[#BFFF00] tracking-widest">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#BFFF00]" data-weight="fill" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<span>KINETIC_OBSERVER_OS</span>
+</div>
+<nav class="hidden md:flex gap-6 h-full items-end">
+<!-- Inactive -->
+<a class="text-[#505257] hover:text-[#e2e2e8] transition-colors pb-4 hover:bg-[#BFFF00]/10 px-2 h-full flex items-end" href="#">INTEL</a>
+<!-- Active (Chat intent) -->
+<a class="text-[#BFFF00] border-b-2 border-[#BFFF00] pb-4 px-2 h-full flex items-end skew-x-[-12deg] transition-transform duration-75" href="#">NETWORK</a>
+<!-- Inactive -->
+<a class="text-[#505257] hover:text-[#e2e2e8] transition-colors pb-4 hover:bg-[#BFFF00]/10 px-2 h-full flex items-end" href="#">REGISTRY</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-[#505257] hover:text-[#BFFF00] transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 bg-surface-container border border-outline-variant clip-diagonal flex items-center justify-center overflow-hidden">
+<img alt="USER_IDENT_01" class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="close up black and white portrait of a male user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWnYFO_GN_H3LzTcpCFzb4_2Ih3ascyRjPyfir1iF3ca1KAMDHJ1HTOKNT2se3gaknZvHm0o5z6xziAbLN7-p96_A4-FDAJBlTZ-2UEJu-DBxSBEpclXaeY26mGSVsJSOelEZtufjf9g79gKkqIJfeIq2qug4CKcr1c1j52k1u-QxGCRvYVOw_GOxbUFzDHZ4W4SfkFcXuL9ElsP2POfTcI1FGEBkFQmmNj0sODfvDHaJbiQReyYIE9rQ-F7awzRz1LvkvVGDmadI"/>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<main class="flex flex-1 pt-16 h-full w-full max-w-[1920px] mx-auto">
+<!-- Mobile View (1/3 Width) -->
+<section class="hidden lg:flex flex-col w-1/3 border-r border-outline-variant/15 bg-surface-container-lowest relative">
+<!-- Mobile Header -->
+<div class="h-14 bg-surface-container-low flex items-center justify-between px-4 border-b border-outline-variant/15">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 bg-primary"></div>
+<span class="font-label text-sm text-secondary tracking-widest">SECURE_LINK_01</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">wifi_tethering</span>
+</div>
+<!-- Mobile Chat Area -->
+<div class="flex-1 overflow-y-auto p-4 space-y-6 flex flex-col justify-end">
+<!-- AI Bubble -->
+<div class="flex flex-col items-start max-w-[85%] self-start msg-bubble-group">
+<span class="font-label text-[10px] text-on-surface-variant mb-1 ml-1 tracking-widest">SYS_AGENT_01 // 14:02:00</span>
+<div class="bg-surface-container-high text-secondary p-3 clip-diagonal border-l-2 border-primary relative glow-primary ai-scanlines">
+<span class="hud-badge">[SYS_AGENT_01]</span>
+<p class="text-sm font-body leading-relaxed relative z-10">Initiating perimeter sweep. Gathering intel on requested coordinates.</p>
+</div>
+</div>
+<!-- User Bubble -->
+<div class="flex flex-col items-end max-w-[85%] self-end msg-bubble-group">
+<span class="font-label text-[10px] text-on-surface-variant mb-1 mr-1 tracking-widest">USER_CMD // 14:03:15</span>
+<div class="bg-surface-variant text-on-surface p-3 clip-diagonal relative">
+<span class="hud-badge user">[OPERATOR_01]</span>
+<p class="text-sm font-body relative z-10">Focus scan on sector 7G. Filter out low-level noise.</p>
+</div>
+</div>
+<!-- AI Bubble: Tool Call -->
+<div class="flex flex-col items-start max-w-[90%] self-start msg-bubble-group">
+<span class="font-label text-[10px] text-on-surface-variant mb-1 ml-1 tracking-widest">SYS_AGENT_01 // 14:03:45</span>
+<div class="bg-surface-container text-secondary p-3 clip-diagonal border border-outline-variant/30 w-full relative ai-scanlines">
+<span class="hud-badge">[SYS_AGENT_01]</span>
+<!-- Corner Brackets -->
+<div class="absolute top-0 left-0 w-2 h-[1px] bg-primary z-10"></div>
+<div class="absolute top-0 left-0 w-[1px] h-2 bg-primary z-10"></div>
+<div class="flex items-center justify-between mb-2 relative z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" data-weight="fill" style="font-variation-settings: 'FILL' 1;">radar</span>
+<span class="font-label text-xs text-primary tracking-widest">TOOL_CALL: SHERLOCK_SCAN</span>
+</div>
+<span class="bg-error-container/20 text-error text-[9px] px-1.5 py-0.5 font-label tracking-widest uppercase border border-error/30 animate-pulse">LIVE</span>
+</div>
+<ul class="text-xs font-body text-on-surface-variant space-y-1 mb-2 relative z-10">
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary-dim rounded-none"></span> <span class="text-on-surface">Target_A:</span> Resolving...</li>
+<li class="flex items-center gap-2"><span class="w-1 h-1 bg-secondary-dim rounded-none"></span> <span class="text-on-surface">Target_B:</span> Scanning ports...</li>
+</ul>
+<div class="bg-surface-container-lowest p-2 border border-outline-variant/30 mt-2 relative z-10">
+<span class="font-label text-[10px] text-primary block mb-1">ANALYZING...</span>
+<div class="kinetic-loader"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mobile Input Bar -->
+<div class="p-4 bg-surface-container-low border-t border-outline-variant/15 flex gap-2 items-center">
+<button class="text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container border-none text-sm text-on-surface py-2 px-3 font-body focus:ring-0 focus:outline-none placeholder-on-surface-variant/50 border-b border-outline-variant focus:border-primary transition-colors" placeholder="ENTER_COMMAND..." type="text"/>
+<div class="absolute bottom-0 left-0 w-1 h-[2px] bg-outline-variant"></div>
+<div class="absolute bottom-0 right-0 w-1 h-[2px] bg-outline-variant"></div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 font-label text-xs tracking-widest font-bold btn-primary-clip hover:bg-primary-dim transition-colors flex items-center justify-center min-w-[80px]">
+                    SEND
+                </button>
+</div>
+</section>
+<!-- Desktop View (2/3 Width) -->
+<section class="flex flex-col flex-1 relative bg-surface-container-lowest">
+<!-- Desktop Header -->
+<div class="h-14 bg-surface-container-low flex items-center justify-between px-6 border-b border-outline-variant/15">
+<div class="flex items-center gap-4">
+<h2 class="font-headline text-lg text-secondary tracking-widest uppercase font-bold">Main_Comms_Array</h2>
+<span class="bg-primary/10 text-primary border border-primary/30 px-2 py-0.5 text-[10px] font-label tracking-widest">STATUS: NOMINAL</span>
+</div>
+<div class="flex items-center gap-4 text-sm text-on-surface-variant font-label tracking-widest">
+<span>UPTIME: 99.9%</span>
+<span>LATENCY: 12MS</span>
+</div>
+</div>
+<!-- Desktop Chat Area -->
+<div class="flex-1 overflow-y-auto p-8 flex flex-col justify-end space-y-8">
+<!-- Turn 1: User -->
+<div class="flex flex-col items-end max-w-3xl self-end msg-bubble-group">
+<span class="font-label text-xs text-on-surface-variant mb-2 mr-2 tracking-widest">USER_CMD // 15:42:10</span>
+<div class="bg-surface-variant text-on-surface p-5 clip-diagonal shadow-lg relative">
+<span class="hud-badge user">[OPERATOR_01]</span>
+<p class="text-base font-body relative z-10">Provide a detailed security diagnostic of the Omega Cluster. Utilize all formatting capabilities for readability.</p>
+</div>
+</div>
+<!-- Turn 2: AI Complex Response Markdown Showcase -->
+<div class="flex flex-col items-start max-w-4xl self-start w-full msg-bubble-group">
+<span class="font-label text-xs text-on-surface-variant mb-2 ml-2 tracking-widest">SYS_AGENT_01 // 15:42:45</span>
+<div class="bg-surface-container-high text-secondary p-6 clip-diagonal border-l-2 border-primary relative glow-primary w-full ai-scanlines">
+<span class="hud-badge">[SYS_AGENT_01]</span>
+<!-- Markdown Showcase inside bubble -->
+<div class="markdown-body relative z-10">
+<h1>Diagnostic Complete: Omega Cluster</h1>
+<p>Analysis of <strong>Sector 4</strong> reveals several <em>critical anomalies</em>. Immediate intervention may be required.</p>
+<h2>1. Threat Vector Analysis</h2>
+<p>Intrusion attempts logged over the past 24 hours indicate a coordinated pattern.</p>
+<h3>1.1 Detected Signatures</h3>
+<ul>
+<li>Unauthorized probing on port <code>443</code> and <code>22</code>.</li>
+<li>Spike in packet loss across edge nodes.</li>
+<li>Unusual activity linked to IP <code>192.168.1.104</code>.</li>
+</ul>
+<h2>2. Response Protocol Sequence</h2>
+<ol>
+<li>Isolate affected subnets.</li>
+<li>Execute <code>DEEP_SCAN</code> on primary nodes.</li>
+<li>Re-route essential traffic via Delta-Proxy.</li>
+</ol>
+<blockquote>
+Warning: Failure to initiate lockdown within T-minus 10 minutes could compromise core registry access.
+</blockquote>
+<h2>3. Tactical Data Dump</h2>
+<table>
+<thead>
+<tr>
+<th>Node ID</th>
+<th>Status</th>
+<th>Load</th>
+<th>Risk Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alpha-7</td>
+<td>Compromised</td>
+<td>98%</td>
+<td>CRITICAL</td>
+</tr>
+<tr>
+<td>Bravo-2</td>
+<td>Nominal</td>
+<td>45%</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>Charlie-9</td>
+<td>Degraded</td>
+<td>82%</td>
+<td>HIGH</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<p>Review the raw trace output below for Alpha-7:</p>
+<pre><code class="language-bash">[15:41:02] WARN: Connect failure: Connection refused (111)
+[15:41:05] ERR : FATAL EXCEPTION IN MODULE Core.Routing
+[15:41:05]       Stack Trace:
+[15:41:05]         at System.Net.Sockets.Socket.DoConnect
+[15:41:06] INFO: Attempting auto-recovery... FAILED.</code></pre>
+</div>
+<!-- Actionable suggestions (Secondary Buttons) -->
+<div class="mt-6 flex gap-3 relative z-10">
+<button class="bg-transparent border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary px-3 py-1.5 text-xs font-label tracking-widest clip-top-right transition-colors">INITIATE_LOCKDOWN</button>
+<button class="bg-transparent border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary px-3 py-1.5 text-xs font-label tracking-widest clip-top-right transition-colors">DEEP_SCAN</button>
+</div>
+</div>
+</div>
+<!-- Turn 3: User short -->
+<div class="flex flex-col items-end max-w-3xl self-end mt-4 msg-bubble-group">
+<span class="font-label text-xs text-on-surface-variant mb-2 mr-2 tracking-widest">USER_CMD // 15:45:00</span>
+<div class="bg-surface-variant text-on-surface p-4 clip-diagonal shadow-lg relative">
+<span class="hud-badge user">[OPERATOR_01]</span>
+<p class="text-base font-body relative z-10">Run DEEP_SCAN on node Alpha-7.</p>
+</div>
+</div>
+<!-- Turn 4: AI Status / Active Tool -->
+<div class="flex flex-col items-start max-w-4xl self-start w-full msg-bubble-group">
+<span class="font-label text-xs text-on-surface-variant mb-2 ml-2 tracking-widest">SYS_AGENT_01 // 15:45:02</span>
+<div class="bg-surface-container text-secondary p-5 clip-diagonal border border-outline-variant/30 w-full md:w-2/3 relative ai-scanlines">
+<span class="hud-badge">[SYS_AGENT_01]</span>
+<!-- HUD Corner Accents -->
+<div class="absolute top-0 right-0 w-3 h-[1px] bg-primary/50 z-10"></div>
+<div class="absolute top-0 right-0 w-[1px] h-3 bg-primary/50 z-10"></div>
+<div class="absolute bottom-0 left-0 w-3 h-[1px] bg-primary/50 z-10"></div>
+<div class="absolute bottom-0 left-0 w-[1px] h-3 bg-primary/50 z-10"></div>
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-outline-variant/20 relative z-10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">troubleshoot</span>
+<span class="font-headline font-bold text-sm text-primary tracking-widest uppercase">TOOL_CALL: SHERLOCK_SCAN_V2</span>
+</div>
+<span class="bg-error-container/20 text-error text-[10px] px-2 py-1 font-label tracking-widest uppercase border border-error/30 animate-pulse flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full block"></span> LIVE
+                            </span>
+</div>
+<div class="grid grid-cols-2 gap-4 text-xs font-body mb-4 relative z-10">
+<div class="bg-surface-container-lowest p-2 border border-outline-variant/15 flex flex-col justify-center">
+<span class="text-on-surface-variant font-label text-[10px] uppercase block mb-1">Target Node</span>
+<span class="text-on-surface font-mono">Alpha-7 (192.168.1.105)</span>
+</div>
+<div class="bg-surface-container-lowest p-2 border border-outline-variant/15 flex flex-col justify-center">
+<span class="text-on-surface-variant font-label text-[10px] uppercase block mb-1">Operation</span>
+<span class="text-primary font-mono">Deep_Heuristic_Scan</span>
+</div>
+</div>
+<div class="space-y-2 mb-4 relative z-10">
+<div class="flex items-center justify-between text-xs font-mono text-secondary-dim">
+<span>[MODULE_A] Packet Analysis...</span>
+<span class="text-primary">DONE</span>
+</div>
+<div class="flex items-center justify-between text-xs font-mono text-secondary-dim">
+<span>[MODULE_B] Memory Dump Inspection...</span>
+<span class="text-primary">DONE</span>
+</div>
+<div class="flex items-center justify-between text-xs font-mono text-secondary-dim bg-surface-container-high px-1 py-0.5 border-l border-primary">
+<span>[MODULE_C] Rootkit Detection...</span>
+<span class="text-on-surface-variant animate-pulse">ACTIVE</span>
+</div>
+</div>
+<div class="bg-[#000000] p-3 border border-outline-variant/30 mt-4 relative overflow-hidden z-10">
+<!-- Scanline effect for this block -->
+<div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_50%,transparent_50%)] bg-[length:100%_4px] pointer-events-none"></div>
+<div class="flex items-center justify-between mb-2 relative z-10">
+<span class="font-label text-xs text-primary tracking-widest">ANALYZING HEURISTICS...</span>
+<span class="font-mono text-xs text-secondary-dim">64%</span>
+</div>
+<div class="kinetic-loader relative z-10"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Desktop Input Bar -->
+<div class="p-6 bg-surface-container-low border-t border-outline-variant/15">
+<div class="max-w-4xl mx-auto flex gap-4 items-end">
+<button class="bg-surface-container-high border border-outline-variant/50 text-on-surface-variant hover:text-primary hover:border-primary transition-colors p-3 clip-diagonal h-[48px] flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<div class="flex-1 relative bg-surface-container p-1 clip-diagonal border border-outline-variant/30 flex items-center">
+<span class="material-symbols-outlined text-primary ml-3 mr-2 opacity-50 text-sm">terminal</span>
+<textarea class="w-full bg-transparent border-none text-base text-on-surface py-3 px-2 font-body focus:ring-0 focus:outline-none placeholder-on-surface-variant/50 resize-none h-[48px] custom-scrollbar" placeholder="INPUT_COMMAND_STRING..." rows="1"></textarea>
+</div>
+<button class="bg-primary text-on-primary px-8 h-[48px] font-label text-sm tracking-widest font-bold btn-primary-clip hover:bg-primary-dim transition-colors flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(191,255,0,0.2)]">
+<span>EXECUTE</span>
+<span class="material-symbols-outlined text-sm font-bold">send</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-safe h-16 md:hidden bg-[#0e0e0e] border-t border-[#484848]/15 flat no shadows text-[#BFFF00] font-['Space_Grotesk'] text-[10px] uppercase font-medium">
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-[#505257] hover:text-[#BFFF00] px-4 py-1 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">chat_bubble</span>
+<span>CHAT</span>
+</a>
+<!-- Active (Network/Comms intent) -->
+<a class="flex flex-col items-center justify-center bg-[#BFFF00] text-[#0e0e0e] px-4 py-1 clip-diagonal scale-95 transition-all duration-100" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">satellite_alt</span>
+<span>SATELLITE</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-[#505257] hover:text-[#BFFF00] px-4 py-1 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">construction</span>
+<span>TOOLS</span>
+</a>
+<!-- Inactive -->
+<a class="flex flex-col items-center justify-center text-[#505257] hover:text-[#BFFF00] px-4 py-1 transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">folder_open</span>
+<span>ARCHIVE</span>
+</a>
+</nav>
+</body></html>

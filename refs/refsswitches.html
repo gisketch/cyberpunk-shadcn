@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spectre Interactive Components</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#eaffb8",
+                        "surface-dim": "#0e0e0e",
+                        "on-tertiary-fixed": "#414652",
+                        "on-tertiary-container": "#525763",
+                        "on-tertiary": "#5a5f6c",
+                        "tertiary-dim": "#dbdfef",
+                        "error-dim": "#d53d18",
+                        "surface-container-lowest": "#000000",
+                        "primary-dim": "#b1ed00",
+                        "surface-variant": "#262626",
+                        "tertiary-fixed-dim": "#dbdfef",
+                        "on-secondary": "#505257",
+                        "inverse-on-surface": "#555555",
+                        "outline": "#757575",
+                        "surface-container-highest": "#262626",
+                        "primary-container": "#bdfc00",
+                        "on-primary-fixed": "#354900",
+                        "on-background": "#ffffff",
+                        "on-secondary-fixed-variant": "#5a5b61",
+                        "secondary-fixed": "#e2e2e8",
+                        "primary": "#eaffb8",
+                        "on-secondary-fixed": "#3d3f44",
+                        "on-error": "#450900",
+                        "on-tertiary-fixed-variant": "#5e626f",
+                        "secondary-fixed-dim": "#d3d4da",
+                        "surface-container": "#191919",
+                        "surface-container-high": "#1f1f1f",
+                        "inverse-primary": "#4c6800",
+                        "tertiary": "#f9f9ff",
+                        "on-primary-container": "#445d00",
+                        "tertiary-fixed": "#e9edfd",
+                        "tertiary-container": "#e6ebfa",
+                        "primary-fixed": "#bdfc00",
+                        "background": "#0e0e0e",
+                        "on-primary-fixed-variant": "#4c6800",
+                        "on-primary": "#4b6600",
+                        "secondary-container": "#45474c",
+                        "inverse-surface": "#f9f9f9",
+                        "on-surface": "#ffffff",
+                        "surface-bright": "#2c2c2c",
+                        "secondary": "#e2e2e8",
+                        "error-container": "#b92902",
+                        "outline-variant": "#484848",
+                        "on-error-container": "#ffd2c8",
+                        "secondary-dim": "#d3d4da",
+                        "on-surface-variant": "#ababab",
+                        "on-secondary-container": "#cfd0d6",
+                        "surface-container-low": "#131313",
+                        "error": "#ff7351",
+                        "surface": "#0e0e0e",
+                        "primary-fixed-dim": "#b1ed00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    },
+                    "backgroundImage": {
+                        'scanline': 'linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2))',
+                        'tactical-grid': 'linear-gradient(to right, rgba(72, 72, 72, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(72, 72, 72, 0.05) 1px, transparent 1px)'
+                    },
+                    "backgroundSize": {
+                        'scanline': '100% 4px',
+                        'tactical-grid': '24px 24px'
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.surface-dim');
+            color: theme('colors.on-surface');
+            font-family: theme('fontFamily.body');
+        }
+        .clip-diagonal {
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+        .clip-diagonal-sm {
+            clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+        }
+        .clip-diagonal-btn {
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+        }
+        .clip-diagonal-btn-secondary {
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+        }
+
+        .flicker-hover:hover {
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 24px rgba(191, 255, 0, 0.05);
+        }
+
+        .glow-effect-strong {
+            box-shadow: 0 0 15px rgba(191, 255, 0, 0.15);
+        }
+
+        .corner-brackets::before, .corner-brackets::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border: 1px solid theme('colors.primary');
+            pointer-events: none;
+        }
+        .corner-brackets::before {
+            top: -1px;
+            left: -1px;
+            border-right: none;
+            border-bottom: none;
+        }
+        .corner-brackets::after {
+            bottom: -1px;
+            right: -1px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Custom Scrollbar for tactical feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: theme('colors.surface-container-lowest');
+        }
+        ::-webkit-scrollbar-thumb {
+            background: theme('colors.surface-variant');
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: theme('colors.outline-variant');
+        }
+    </style>
+</head>
+<body class="bg-surface bg-tactical-grid min-h-screen text-on-surface antialiased overflow-x-hidden relative flex flex-col md:flex-row">
+<!-- Decorative Scanline Overlay -->
+<div class="fixed inset-0 pointer-events-none bg-scanline opacity-[0.03] z-50"></div>
+<!-- SideNavBar (Predicted Anchor) -->
+<nav class="hidden md:flex flex-col py-4 fixed left-0 top-16 h-[calc(100vh-64px)] w-64 border-r border-outline-variant/15 bg-surface-container-low z-40">
+<!-- Header -->
+<div class="px-6 pb-6 mb-4 border-b border-outline-variant/15">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-surface-container-high border border-outline-variant/30 flex items-center justify-center overflow-hidden">
+<img alt="Operator Identification" class="w-full h-full object-cover opacity-80" data-alt="close up of abstract futuristic circuit board with lime green glowing nodes on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWeVubbaJzhCTUb5nKInAK11Z-e5Yk53XChJOIfClBp3coTqEvuFQiZcXvphJ8tRsn6HR7nDzSDfTjImfKZFhfvHFrcHxw1Q1FurUeEAjDO0jTCWyQY_HyZYbZP6VxZJyZphwWGo6AFxKZcxWpYGCWhUzcpoL5LxxUwEzJHb-389TRkmsVv22c0Rr5M-854S8vaH_dvZYgzTK_se5Jm9MDS8pjibQnifmb_bM9r3wxhgg2p8CIZTauniv5O1oM8-Z_h7nCLx6mAaQ"/>
+</div>
+<div>
+<h2 class="font-headline text-xs font-bold uppercase tracking-widest text-primary">OPERATOR_01</h2>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">SECTOR_7G</p>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-primary hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">visibility</span>
+<span class="font-headline text-xs font-bold uppercase tracking-widest">SURVEILLANCE</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-primary hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">radar</span>
+<span class="font-headline text-xs font-bold uppercase tracking-widest">TELEMETRY</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-primary hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">lock</span>
+<span class="font-headline text-xs font-bold uppercase tracking-widest">ENCRYPTION</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 bg-primary text-surface-dim px-4 py-3 clip-diagonal-sm group relative" href="#">
+<span class="material-symbols-outlined text-[20px] text-surface-dim">grid_view</span>
+<span class="font-headline text-xs font-bold uppercase tracking-widest">MODULES</span>
+<div class="absolute right-3 w-1.5 h-1.5 bg-surface-dim animate-pulse"></div>
+</a><div class="flex flex-col ml-4 border-l border-outline-variant/30 mt-1 mb-2">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:text-primary transition-colors">terminal</span>
+<span class="font-headline text-[10px] font-bold uppercase tracking-widest">SUB-MODULE A</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[16px] group-hover:text-primary transition-colors">terminal</span>
+<span class="font-headline text-[10px] font-bold uppercase tracking-widest">SUB-MODULE B</span>
+</a>
+</div>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-primary hover:bg-surface-container-high transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">inventory_2</span>
+<span class="font-headline text-xs font-bold uppercase tracking-widest">ARCHIVE</span>
+</a>
+</div>
+<!-- CTA & Footer -->
+<div class="px-4 mt-auto flex flex-col gap-4">
+<button class="w-full bg-primary/10 border border-primary text-primary font-headline text-xs font-bold uppercase tracking-widest py-3 clip-diagonal-sm hover:bg-primary hover:text-surface-dim transition-colors flicker-hover">
+                INITIATE_SWEEP
+            </button>
+<div class="border-t border-outline-variant/15 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-2 py-2 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">help_center</span>
+<span class="font-headline text-[10px] font-bold uppercase tracking-widest">SUPPORT</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-2 py-2 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+<span class="font-headline text-[10px] font-bold uppercase tracking-widest">SIGNOUT</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- TopNavBar (Predicted Anchor) -->
+<header class="fixed top-0 w-full border-b border-outline-variant/20 bg-surface-dim flex justify-between items-center px-6 h-16 z-50 shadow-[0_0_15px_rgba(191,255,0,0.05)]">
+<!-- Brand -->
+<div class="flex items-center gap-4">
+<div class="text-2xl font-black text-primary tracking-widest font-headline">SPECTRE_OS</div>
+</div>
+<!-- Navigation (Web) -->
+<nav class="hidden md:flex items-center gap-6 h-full">
+<a class="font-headline tracking-tighter uppercase font-bold text-on-secondary hover:text-secondary h-full flex items-center border-b-2 border-transparent transition-colors" href="#">DASHBOARD</a>
+<a class="font-headline tracking-tighter uppercase font-bold text-on-secondary hover:text-secondary h-full flex items-center border-b-2 border-transparent transition-colors" href="#">INTEL</a>
+<!-- Active Top Nav -->
+<a class="font-headline tracking-tighter uppercase font-bold text-primary border-b-2 border-primary h-full flex items-center" href="#">SYSTEM</a>
+<a class="font-headline tracking-tighter uppercase font-bold text-on-secondary hover:text-secondary h-full flex items-center border-b-2 border-transparent transition-colors" href="#">LOGS</a>
+</nav>
+<!-- Search & Actions -->
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-low border-b border-outline-variant focus:border-primary text-on-surface text-xs font-label uppercase tracking-widest py-1.5 pl-8 pr-3 outline-none w-48 transition-colors placeholder:text-outline-variant" placeholder="QUERY_DB..." type="text"/>
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-outline-variant text-[16px]">search</span>
+</div>
+<button class="text-on-secondary hover:text-primary transition-colors flex items-center justify-center w-8 h-8 hover:bg-primary/10">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="text-on-secondary hover:text-primary transition-colors flex items-center justify-center w-8 h-8 hover:bg-primary/10">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-secondary hover:text-primary transition-colors flex items-center justify-center w-8 h-8">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-4 md:px-8 md:ml-64 flex-1 flex flex-col gap-12 max-w-7xl mx-auto w-full relative z-10">
+<!-- Page Header -->
+<div class="flex flex-col gap-2 border-b border-outline-variant/15 pb-6">
+<div class="flex items-center gap-2 text-primary font-label text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>SYS.DIR // UI_COMPONENTS</span>
+</div>
+<h1 class="font-headline text-3xl md:text-4xl font-bold uppercase tracking-tighter text-on-surface">Interactive <span class="text-primary">Vectors</span></h1>
+<p class="font-body text-sm text-on-surface-variant max-w-2xl mt-2">Reference library for high-tactile, state-driven interface components. engineered for precision operation and immediate cognitive feedback.</p>
+</div>
+<!-- SECTION 1: SWITCH VECTORS -->
+<section class="flex flex-col gap-6">
+<header class="flex items-center justify-between border-b border-outline-variant/20 pb-2">
+<h3 class="font-headline text-sm font-bold uppercase tracking-widest text-on-surface flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary inline-block"></span>
+                    Switch Vectors
+                </h3>
+<span class="font-label text-[10px] text-outline-variant uppercase">MOD_01</span>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Toggle Card: Active -->
+<div class="bg-surface-container-low border border-outline-variant/15 p-5 relative corner-brackets glow-effect flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">PROTO_01</p>
+<h4 class="font-headline text-base font-bold text-on-surface uppercase">Auto-Targeting</h4>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">my_location</span>
+</div>
+<div class="mt-auto flex items-center justify-between border-t border-outline-variant/10 pt-4">
+<span class="font-label text-xs text-primary font-bold uppercase tracking-widest">ACTIVE</span>
+<!-- Tactical Toggle Active -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-none bg-surface-dim border-2 border-primary appearance-none cursor-pointer translate-x-6 z-10 clip-diagonal-sm" id="toggle1" name="toggle" style="background-color: #BFFF00; border-color: #BFFF00;" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-none bg-primary/20 border border-primary cursor-pointer clip-diagonal-sm" for="toggle1" style="background-color: rgba(191, 255, 0, 0.2); border-color: #BFFF00;"></label>
+</div>
+</div>
+</div>
+<!-- Toggle Card: Inactive -->
+<div class="bg-surface-container border border-outline-variant/15 p-5 relative flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">PROTO_02</p>
+<h4 class="font-headline text-base font-bold text-on-surface uppercase text-on-surface-variant">Silent Running</h4>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">volume_off</span>
+</div>
+<div class="mt-auto flex items-center justify-between border-t border-outline-variant/10 pt-4">
+<span class="font-label text-xs text-on-surface-variant uppercase tracking-widest">STANDBY</span>
+<!-- Tactical Toggle Inactive -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-none bg-surface-variant border-2 border-outline-variant appearance-none cursor-pointer z-10 clip-diagonal-sm" id="toggle2" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-none bg-surface-container-highest border border-outline-variant/50 cursor-pointer clip-diagonal-sm" for="toggle2"></label>
+</div>
+</div>
+</div>
+<!-- Multi-State Selector -->
+<div class="bg-surface-container-low border border-outline-variant/15 p-5 relative flex flex-col gap-4 md:col-span-2 lg:col-span-1">
+<div class="flex justify-between items-start mb-2">
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">SYS_POWER</p>
+<h4 class="font-headline text-base font-bold text-on-surface uppercase">Output Level</h4>
+</div>
+</div>
+<div class="flex bg-surface-container-highest border border-outline-variant/30 p-1 clip-diagonal-sm">
+<button class="flex-1 py-1.5 text-xs font-label uppercase text-on-surface-variant hover:text-on-surface transition-colors">MIN</button>
+<button class="flex-1 py-1.5 text-xs font-label uppercase bg-primary text-surface-dim font-bold clip-diagonal-sm glow-effect shadow-none">NOMINAL</button>
+<button class="flex-1 py-1.5 text-xs font-label uppercase text-on-surface-variant hover:text-error transition-colors">MAX</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: SYSTEM SONNER -->
+<section class="flex flex-col gap-6">
+<header class="flex items-center justify-between border-b border-outline-variant/20 pb-2">
+<h3 class="font-headline text-sm font-bold uppercase tracking-widest text-on-surface flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary inline-block"></span>
+                    System Sonner
+                </h3>
+<span class="font-label text-[10px] text-outline-variant uppercase">MOD_02</span>
+</header>
+<div class="bg-surface-container border border-outline-variant/15 p-8 relative flex items-center justify-center min-h-[300px]">
+<!-- Decorative background elements for context -->
+<div class="absolute inset-0 bg-tactical-grid opacity-50 pointer-events-none"></div>
+<!-- Toast Stack Container -->
+<div class="flex flex-col gap-3 w-full max-w-md relative z-10">
+<!-- Critical Alert Toast -->
+<div class="bg-surface-container-high border-l-4 border-l-error border-y border-r border-y-outline-variant/30 border-r-outline-variant/30 p-3 shadow-lg flex items-start gap-3 transform translate-x-0 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-error/5 pointer-events-none"></div>
+<span class="material-symbols-outlined text-error mt-0.5">warning</span>
+<div class="flex-1">
+<h5 class="font-headline text-sm font-bold text-error uppercase tracking-wide">Breach Detected</h5>
+<p class="font-body text-xs text-on-surface-variant mt-1">Unauthorized access attempt in Sector 7G. Immediate lockdown recommended.</p>
+<div class="flex gap-3 mt-2">
+<button class="text-[10px] font-label font-bold text-error uppercase hover:text-error-dim underline underline-offset-2">Initiate Protocol</button>
+<button class="text-[10px] font-label text-on-surface-variant uppercase hover:text-on-surface">Dismiss</button>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-[16px] cursor-pointer hover:text-on-surface">close</span>
+</div>
+<!-- Success/Nominal Toast -->
+<div class="bg-surface-container-high border-l-2 border-l-primary border-y border-r border-y-outline-variant/20 border-r-outline-variant/20 p-3 shadow-lg flex items-center gap-3 relative overflow-hidden group">
+<!-- Progress Bar Background -->
+<div class="absolute bottom-0 left-0 h-[2px] bg-primary w-[75%]"></div>
+<span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<h5 class="font-headline text-xs font-bold text-primary uppercase tracking-widest">Decryption Complete</h5>
+<p class="font-body text-[11px] text-on-surface-variant mt-0.5">Payload secured to local archive.</p>
+</div>
+<span class="font-label text-[10px] text-outline-variant uppercase">0.2s</span>
+</div>
+<!-- Info/Processing Toast -->
+<div class="bg-surface-container-low border border-outline-variant/20 p-3 shadow-sm flex items-center gap-3 relative">
+<span class="material-symbols-outlined text-on-secondary animate-spin text-[18px]">sync</span>
+<div class="flex-1">
+<h5 class="font-headline text-xs text-on-surface uppercase tracking-wide">Syncing Telemetry...</h5>
+</div>
+<div class="w-16 h-1 bg-surface-variant overflow-hidden">
+<div class="h-full bg-on-secondary w-1/2 animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: COMPLEX FORM LAYOUT -->
+<section class="flex flex-col gap-6">
+<header class="flex items-center justify-between border-b border-outline-variant/20 pb-2">
+<h3 class="font-headline text-sm font-bold uppercase tracking-widest text-on-surface flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary inline-block"></span>
+                    Complex Form Layout
+                </h3>
+<span class="font-label text-[10px] text-outline-variant uppercase">MOD_03</span>
+</header>
+<div class="bg-surface-container-low border border-outline-variant/15 p-6 relative corner-brackets">
+<div class="absolute top-0 right-0 bg-primary/10 border-b border-l border-primary/30 px-3 py-1 clip-diagonal">
+<span class="font-label text-[10px] text-primary uppercase tracking-widest">INPUT_TERMINAL</span>
+</div>
+<form class="flex flex-col gap-8 mt-4">
+<!-- Row 1: Identification -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Input Group 1 -->
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs text-on-surface-variant uppercase tracking-widest flex justify-between">
+                                Target Designation
+                                <span class="text-error">*</span>
+</label>
+<div class="relative">
+<input class="w-full bg-surface border-b-2 border-outline-variant/50 focus:border-primary text-on-surface font-headline text-sm py-2 px-3 outline-none transition-colors group" type="text" value="ALPHA-TANGO-09"/>
+<!-- Bracket accents for input -->
+<div class="absolute bottom-0 left-0 w-1 h-2 border-l-2 border-b-2 border-outline-variant/50"></div>
+<div class="absolute bottom-0 right-0 w-1 h-2 border-r-2 border-b-2 border-outline-variant/50"></div>
+</div>
+</div>
+<!-- Input Group 2 -->
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs text-on-surface-variant uppercase tracking-widest">Coordinates</label>
+<div class="flex gap-2">
+<input class="w-full bg-surface border-b border-outline-variant/30 focus:border-primary text-on-surface font-label text-xs py-2 px-2 outline-none text-center placeholder:text-outline-variant/50" placeholder="LAT" type="text"/>
+<span class="text-outline-variant self-center">/</span>
+<input class="w-full bg-surface border-b border-outline-variant/30 focus:border-primary text-on-surface font-label text-xs py-2 px-2 outline-none text-center placeholder:text-outline-variant/50" placeholder="LONG" type="text"/>
+</div>
+</div>
+</div>
+<!-- Row 2: Selectors & Radio -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-4 border-t border-outline-variant/10">
+<!-- Custom Select -->
+<div class="flex flex-col gap-2 lg:col-span-1">
+<label class="font-label text-xs text-on-surface-variant uppercase tracking-widest">Protocol Type</label>
+<div class="relative bg-surface-container-high border border-outline-variant/30 clip-diagonal-sm p-0">
+<select class="w-full bg-transparent text-on-surface font-label text-xs py-2.5 px-3 appearance-none outline-none uppercase tracking-wide cursor-pointer">
+<option class="bg-surface-dim" value="surveillance">Surveillance (Passive)</option>
+<option class="bg-surface-dim" value="interception">Interception (Active)</option>
+<option class="bg-surface-dim" value="decoy">Decoy Deployment</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2.5 text-on-surface-variant pointer-events-none text-[18px]">arrow_drop_down</span>
+</div>
+</div>
+<!-- Radio Group -->
+<div class="flex flex-col gap-2 lg:col-span-2">
+<label class="font-label text-xs text-on-surface-variant uppercase tracking-widest">Encryption Level</label>
+<div class="flex gap-4">
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="w-4 h-4 border border-outline-variant group-hover:border-primary flex items-center justify-center transition-colors">
+<!-- Active state indicator would go here -->
+</div>
+<span class="font-headline text-xs text-on-surface-variant group-hover:text-on-surface uppercase">Standard</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="w-4 h-4 border border-primary flex items-center justify-center relative">
+<div class="w-2 h-2 bg-primary absolute"></div>
+</div>
+<span class="font-headline text-xs text-primary font-bold uppercase glow-effect">Military Grade</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<div class="w-4 h-4 border border-outline-variant group-hover:border-primary flex items-center justify-center transition-colors"></div>
+<span class="font-headline text-xs text-on-surface-variant group-hover:text-on-surface uppercase">Quantum</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Row 3: Textarea & Actions -->
+<div class="flex flex-col gap-4 pt-4 border-t border-outline-variant/10">
+<div class="flex flex-col gap-2">
+<label class="font-label text-xs text-on-surface-variant uppercase tracking-widest flex justify-between">
+                                Operational Notes
+                                <span class="text-outline-variant text-[10px]">OPTIONAL</span>
+</label>
+<textarea class="w-full bg-surface border border-outline-variant/30 focus:border-primary text-on-surface font-body text-sm p-3 outline-none resize-none font-mono text-xs placeholder:text-outline-variant/30" placeholder="// ENTER ADDITIONAL PARAMETERS HERE..." rows="3"></textarea>
+</div>
+<!-- Form Actions -->
+<div class="flex justify-end gap-4 mt-2">
+<button class="px-6 py-2 border border-outline-variant/50 text-on-surface-variant font-headline text-xs font-bold uppercase tracking-widest hover:bg-surface-variant hover:text-on-surface transition-colors clip-diagonal-btn-secondary" type="button">
+                                ABORT
+                            </button>
+<button class="px-8 py-2 bg-primary text-surface-dim font-headline text-xs font-bold uppercase tracking-widest hover:bg-primary-dim transition-colors clip-diagonal-btn flicker-hover flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[16px]">send</span>
+                                TRANSMIT
+                            </button>
+</div>
+</div>
+</form>
+</div>
+</section>
+<!-- SECTION 4: INTEL TOOLTIPS -->
+<section class="flex flex-col gap-6">
+<header class="flex items-center justify-between border-b border-outline-variant/20 pb-2">
+<h3 class="font-headline text-sm font-bold uppercase tracking-widest text-on-surface flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary inline-block"></span>
+                    Intel Tooltips
+                </h3>
+<span class="font-label text-[10px] text-outline-variant uppercase">MOD_04</span>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-surface-container border border-outline-variant/15 p-12 min-h-[400px]">
+<!-- Asset Info Tooltip Demonstration -->
+<div class="flex flex-col items-center justify-center relative h-full border border-dashed border-outline-variant/30 p-8">
+<span class="font-label text-[10px] text-outline-variant uppercase absolute top-2 left-2">HOVER_STATE_01</span>
+<!-- Trigger Element -->
+<div class="w-12 h-12 bg-surface border border-primary/50 flex items-center justify-center cursor-help relative group">
+<span class="material-symbols-outlined text-primary">satellite_alt</span>
+<!-- Tooltip Container (Visible on Hover in a real app, forced visible here for demo) -->
+<div class="absolute bottom-full mb-4 left-1/2 -translate-x-1/2 w-64 bg-surface-container-high border border-outline-variant/40 shadow-xl z-20 backdrop-blur-md opacity-100 transition-opacity">
+<!-- Tactical Pointer -->
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-surface-container-high border-b border-r border-outline-variant/40 rotate-45"></div>
+<!-- Tooltip Header -->
+<div class="bg-surface-variant px-3 py-1.5 flex justify-between items-center border-b border-outline-variant/20">
+<span class="font-headline text-[10px] font-bold text-primary uppercase tracking-widest">SAT-ORBITAL-X9</span>
+<span class="flex items-center gap-1 text-[9px] text-on-surface-variant font-label">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                    ONLINE
+                                </span>
+</div>
+<!-- Tooltip Body -->
+<div class="p-3 flex flex-col gap-2">
+<div class="grid grid-cols-2 gap-x-2 gap-y-1 font-label text-[10px]">
+<span class="text-outline-variant">ALTITUDE:</span>
+<span class="text-on-surface text-right">400KM</span>
+<span class="text-outline-variant">VELOCITY:</span>
+<span class="text-on-surface text-right">7.66 km/s</span>
+<span class="text-outline-variant">LAST_PING:</span>
+<span class="text-on-surface text-right">0.04s AGO</span>
+</div>
+<div class="w-full h-1 bg-surface-dim mt-1">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simple Metadata Tooltip Demonstration -->
+<div class="flex flex-col items-center justify-center relative h-full border border-dashed border-outline-variant/30 p-8">
+<span class="font-label text-[10px] text-outline-variant uppercase absolute top-2 left-2">HOVER_STATE_02</span>
+<!-- Trigger Element -->
+<p class="font-body text-sm text-on-surface-variant relative cursor-help border-b border-dotted border-outline-variant hover:text-on-surface transition-colors">
+                        Review encrypted telemetry logs
+
+                        <!-- Tooltip Container -->
+<span class="absolute left-full top-1/2 -translate-y-1/2 ml-4 w-max bg-surface-dim border border-outline-variant/50 px-2 py-1 font-label text-[10px] text-primary uppercase tracking-wider shadow-lg">
+<span class="absolute top-1/2 -left-1.5 -translate-y-1/2 border-t-[4px] border-t-transparent border-r-[4px] border-r-outline-variant/50 border-b-[4px] border-b-transparent"></span>
+                            REQ_CLEARANCE_LVL_3
+                        </span>
+</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container-highest border-t border-outline-variant/20 flex justify-around items-center h-16 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label text-[9px] uppercase">DASH</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+<span class="font-label text-[9px] uppercase">INTEL</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary border-t-2 border-primary pt-1.5 pb-2 px-2" href="#">
+<span class="material-symbols-outlined text-[20px]">settings_system_daydream</span>
+<span class="font-label text-[9px] uppercase font-bold">SYSTEM</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant hover:text-primary transition-colors p-2" href="#">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+<span class="font-label text-[9px] uppercase">LOGS</span>
+</a>
+</nav>
+</body></html>

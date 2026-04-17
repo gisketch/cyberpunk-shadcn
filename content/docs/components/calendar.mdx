@@ -1,0 +1,54 @@
+---
+title: Calendar
+description: Tactical CHRONO_MAP calendar built on react-day-picker
+---
+
+# Calendar
+
+Date picker display inspired by `refs/refsdate.html` CHRONO_MAP module. Built on [react-day-picker](https://react-day-picker.js.org) with tactical day cells, brand-core selection glow, and a cyberpunk header. Supports single, multiple, and range selection via the standard `mode` prop.
+
+<ComponentPreview name="calendar-demo" />
+
+## Installation
+
+<ComponentInstall name="calendar" />
+
+## Usage
+
+```tsx
+import { Calendar } from "@/components/ui/calendar"
+
+const [date, setDate] = React.useState<Date | undefined>(new Date())
+
+return (
+  <Calendar
+    mode="single"
+    selected={date}
+    onSelect={setDate}
+  />
+)
+```
+
+### Range Selection
+
+```tsx
+<Calendar mode="range" selected={range} onSelect={setRange} numberOfMonths={2} />
+```
+
+### Month / Year Dropdowns
+
+```tsx
+<Calendar mode="single" captionLayout="dropdown" selected={date} onSelect={setDate} />
+```
+
+## Props
+
+All [React DayPicker](https://react-day-picker.js.org) props are forwarded. Additional props:
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `buttonVariant` | `Button` variant | `"ghost"` | Variant used for the month navigation buttons. |
+
+## Composition
+
+Pair `Calendar` with `Popover` to build a date picker. See [Date Picker](/docs/components/date-picker).

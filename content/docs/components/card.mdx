@@ -1,0 +1,52 @@
+---
+title: Card
+description: Tactical module container with default and window variations
+---
+
+# Card
+
+Tactical container for grouping related content, metadata, and terminal-style modules.
+
+<ComponentPreview name="card-demo" />
+
+## Installation
+
+<ComponentInstall name="card" />
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardStatus,
+  CardWindowBar,
+  CardWindowTab,
+} from "@/components/ui/card"
+
+export function Example() {
+  return (
+    <Card variant="window">
+      <CardWindowBar>
+        <CardWindowTab>Active_Protocol</CardWindowTab>
+        <CardStatus>Memory</CardStatus>
+      </CardWindowBar>
+      <CardContent>Window card content goes here.</CardContent>
+      <CardFooter>Footer content</CardFooter>
+    </Card>
+  )
+}
+```
+
+## Variations
+
+- `default` — Tactical module card with interlaced surface treatment
+- `window` — Terminal-style card with compact top title bar and stronger interlaced shell
+
+## Window slots
+
+- `CardWindowBar` — Top compact window tab bar matching `ACTIVE_PROTOCOL`
+- `CardWindowTab` — Window tab label inside `CardWindowBar`
+- `CardStatus` — Right-aligned status or icon text in the top title bar or footer
+- `CardContent` — Clean modular body area for whatever content follows

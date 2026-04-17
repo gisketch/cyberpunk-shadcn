@@ -1,0 +1,37 @@
+---
+title: Chat Typography
+description: Cyberpunk markdown renderer for chat bodies with GFM tables and callouts
+---
+
+# Chat Typography
+
+Drop-in markdown renderer styled for in-bubble agent output. Wraps `react-markdown` with `remark-gfm` and cyberpunk component overrides: `brand-core` headings with underline rails, square bullets, decimal-leading zeros, bracketed blockquotes, mono code, and clipped GFM tables.
+
+<ComponentPreview name="chat-typography-demo" />
+
+## Installation
+
+<ComponentInstall name="chat-typography" />
+
+## Usage
+
+```tsx
+import { ChatTypography } from "@/components/ui/chat-typography"
+
+const body = `# Diagnostic Complete
+Analysis of **Sector 4** reveals *critical anomalies*.
+
+- Port \`443\` probed
+- Packet loss spike
+
+> Initiate lockdown within T-10.`
+
+export function Example() {
+  return <ChatTypography>{body}</ChatTypography>
+}
+```
+
+## Props
+
+- `children: string` — Markdown source. Use template literals for multi-line content.
+- Standard `div` props forwarded to the wrapper.

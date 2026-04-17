@@ -1,0 +1,32 @@
+---
+title: Label
+description: Accessible form label
+---
+
+# Label
+
+Uppercase Space Grotesk metadata label with widened tracking and `text-low` default color, aligned to the tactical form language.
+
+Form label component with accessibility support.
+
+<ComponentPreview name="label-demo" />
+
+## Installation
+
+<ComponentInstall name="label" />
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label"
+import { Input } from "@/components/ui/input"
+
+export function Example() {
+  return (
+    <div>
+      <Label htmlFor="username">Username</Label>
+      <Input id="username" type="text" />
+    </div>
+  )
+}
+```

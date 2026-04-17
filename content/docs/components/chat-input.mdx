@@ -1,0 +1,31 @@
+---
+title: Chat Input
+description: Tactical command bar combining attach action, auto-submit textarea, and send button
+---
+
+# Chat Input
+
+Command bar composed as a single form: attach button, clipped textarea field with terminal glyph, and chamfered send button. `Enter` submits, `Shift+Enter` newlines.
+
+<ComponentPreview name="chat-input-demo" />
+
+## Installation
+
+<ComponentInstall name="chat-input" />
+
+## Usage
+
+```tsx
+import { ChatInput } from "@/components/ui/chat-input"
+
+export function Example() {
+  return <ChatInput onSubmit={(value) => console.log(value)} />
+}
+```
+
+## Props
+
+- `value`, `defaultValue`, `onValueChange` — Controlled/uncontrolled textarea state.
+- `onSubmit(value: string)` — Fired on `Enter` or send click. Clears input if uncontrolled.
+- `onAttach` — Click handler for the paperclip button.
+- `placeholder`, `sendLabel`, `disabled` — Cosmetic knobs.

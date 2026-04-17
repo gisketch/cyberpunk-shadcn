@@ -1,0 +1,29 @@
+---
+title: Avatar
+description: Profile image with text fallback
+---
+
+# Avatar
+
+Display user profile images with automatic fallback to initials.
+
+<ComponentPreview name="avatar-demo" />
+
+## Installation
+
+<ComponentInstall name="avatar" />
+
+## Usage
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+
+export function Example() {
+  return (
+    <Avatar>
+      <AvatarImage src="https://github.com/shadcn.png" alt="User" />
+      <AvatarFallback>CU</AvatarFallback>
+    </Avatar>
+  )
+}
+```

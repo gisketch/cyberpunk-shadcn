@@ -1,0 +1,541 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "cyberpunk-ui",
+  "homepage": "https://cyberpunk-ui.example.com",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn utility",
+      "description": "Tailwind class merge utility used by every cyberpunk-ui component.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [{ "path": "lib/utils.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Primary interactive control.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/button.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small status / label indicator.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/badge.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input field.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Accessible form label.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/label.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Container with header, content and footer slots.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/card.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal dialog built on Base UI Dialog.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["utils", "button"],
+      "files": [{ "path": "components/ui/dialog.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Contextual menu built on Base UI Menu.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/dropdown-menu.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Horizontal underline tabs built on Base UI Tabs primitive.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/tabs.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Tactical segmented control with chamfered active chip.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/button-group.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Tactical pathfinding breadcrumb trail.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/breadcrumb.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Visual horizontal or vertical divider.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/separator.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Tactical nested navigation rail with modular sidebar primitives.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/sidebar.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Popover hint anchored to a trigger.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/tooltip.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible select control built on Base UI Select.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/select.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Binary input built on Base UI Checkbox.",
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/checkbox.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Toggle control built on Base UI Switch.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/switch.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Profile image with text fallback.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/avatar.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner Toaster",
+      "description": "Toast notifications via Sonner, wired to next-themes.",
+      "dependencies": ["sonner", "next-themes", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/sonner.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "react-hook-form bindings for inputs with validation messages.",
+      "dependencies": ["radix-ui", "react-hook-form", "@hookform/resolvers", "zod"],
+      "registryDependencies": ["utils", "button", "label"],
+      "files": [{ "path": "components/ui/form.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Tactical radio group built on Base UI Radio primitives.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/radio-group.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Diamond-thumb tactical slider built on Base UI Slider.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/slider.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Tactical textarea with diagonal clip and signal-alert invalid state.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/textarea.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Tactical alert banner with default/warning/destructive/success variants, scanlines and glow.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/alert.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "tactical-grid",
+      "type": "registry:ui",
+      "title": "Tactical Grid",
+      "description": "Reusable 24x24 radar grid background overlay.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/tactical-grid.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Floating panel anchored to a trigger built on Base UI Popover.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/popover.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Tactical CHRONO_MAP calendar built on react-day-picker with tactical day cells and brand-core selection.",
+      "dependencies": ["react-day-picker", "date-fns", "lucide-react"],
+      "registryDependencies": ["utils", "button"],
+      "files": [{ "path": "components/ui/calendar.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Tactical table primitives for high-density telemetry layouts.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/table.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Module shell for tactical tables with header, module id, and footer slots.",
+      "registryDependencies": ["utils", "table"],
+      "files": [{ "path": "components/ui/data-table.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Tactical pagination controls with page indicator and chamfered buttons.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/pagination.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "chat-bubble",
+      "type": "registry:ui",
+      "title": "Chat Bubble",
+      "description": "Role-aware chat bubble with assistant scanlines and user alignment variants.",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/chat-bubble.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "chat-typography",
+      "type": "registry:ui",
+      "title": "Chat Typography",
+      "description": "Cyberpunk markdown renderer for chat bodies (GFM tables, code, callouts).",
+      "dependencies": ["react-markdown", "remark-gfm"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/chat-typography.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "tool-call-card",
+      "type": "registry:ui",
+      "title": "Tool Call Card",
+      "description": "Card-based chat surface for agent tool calls with status pill and blank content slot.",
+      "registryDependencies": ["utils", "card"],
+      "files": [{ "path": "components/ui/tool-call-card.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "chat-input",
+      "type": "registry:ui",
+      "title": "Chat Input",
+      "description": "Tactical command bar combining attach action, auto-submit textarea, and send button.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/chat-input.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Overflow wrapper with tactical thin scrollbar (WebKit + Firefox).",
+      "registryDependencies": ["utils"],
+      "files": [{ "path": "components/ui/scroll-area.tsx", "type": "registry:ui" }]
+    },
+    {
+      "name": "chat-box",
+      "type": "registry:block",
+      "title": "Chat Box",
+      "description": "Full agentic chat surface composing bubbles, tool calls, markdown, and command input over a tactical grid.",
+      "dependencies": ["lucide-react", "react-markdown", "remark-gfm"],
+      "registryDependencies": [
+        "utils",
+        "card",
+        "scroll-area",
+        "chat-bubble",
+        "chat-typography",
+        "tool-call-card",
+        "chat-input"
+      ],
+      "files": [{ "path": "registry/blocks/chat-box.tsx", "type": "registry:block" }]
+    },
+    {
+      "name": "avatar-demo",
+      "type": "registry:example",
+      "registryDependencies": ["avatar"],
+      "files": [{ "path": "registry/examples/avatar-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "badge-demo",
+      "type": "registry:example",
+      "registryDependencies": ["badge"],
+      "files": [{ "path": "registry/examples/badge-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "button-demo",
+      "type": "registry:example",
+      "registryDependencies": ["button"],
+      "files": [{ "path": "registry/examples/button-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "card-demo",
+      "type": "registry:example",
+      "registryDependencies": ["card", "button"],
+      "files": [{ "path": "registry/examples/card-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "checkbox-demo",
+      "type": "registry:example",
+      "registryDependencies": ["checkbox", "label"],
+      "files": [{ "path": "registry/examples/checkbox-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "dialog-demo",
+      "type": "registry:example",
+      "registryDependencies": ["dialog", "button"],
+      "files": [{ "path": "registry/examples/dialog-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "dropdown-menu-demo",
+      "type": "registry:example",
+      "registryDependencies": ["dropdown-menu", "button"],
+      "files": [{ "path": "registry/examples/dropdown-menu-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "form-demo",
+      "type": "registry:example",
+      "registryDependencies": ["form", "input", "button"],
+      "files": [{ "path": "registry/examples/form-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "input-demo",
+      "type": "registry:example",
+      "registryDependencies": ["input", "label"],
+      "files": [{ "path": "registry/examples/input-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "label-demo",
+      "type": "registry:example",
+      "registryDependencies": ["label", "input"],
+      "files": [{ "path": "registry/examples/label-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "select-demo",
+      "type": "registry:example",
+      "registryDependencies": ["select"],
+      "files": [{ "path": "registry/examples/select-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "separator-demo",
+      "type": "registry:example",
+      "registryDependencies": ["separator"],
+      "files": [{ "path": "registry/examples/separator-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "sidebar-demo",
+      "type": "registry:example",
+      "registryDependencies": ["sidebar"],
+      "files": [{ "path": "registry/examples/sidebar-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "sonner-demo",
+      "type": "registry:example",
+      "registryDependencies": ["sonner", "button"],
+      "files": [{ "path": "registry/examples/sonner-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "switch-demo",
+      "type": "registry:example",
+      "registryDependencies": ["switch", "label"],
+      "files": [{ "path": "registry/examples/switch-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "tabs-demo",
+      "type": "registry:example",
+      "registryDependencies": ["tabs"],
+      "files": [{ "path": "registry/examples/tabs-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "button-group-demo",
+      "type": "registry:example",
+      "registryDependencies": ["button-group"],
+      "files": [{ "path": "registry/examples/button-group-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "breadcrumb-demo",
+      "type": "registry:example",
+      "registryDependencies": ["breadcrumb"],
+      "files": [{ "path": "registry/examples/breadcrumb-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "tooltip-demo",
+      "type": "registry:example",
+      "registryDependencies": ["tooltip", "button"],
+      "files": [{ "path": "registry/examples/tooltip-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "radio-group-demo",
+      "type": "registry:example",
+      "registryDependencies": ["radio-group", "label"],
+      "files": [{ "path": "registry/examples/radio-group-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "slider-demo",
+      "type": "registry:example",
+      "registryDependencies": ["slider"],
+      "files": [{ "path": "registry/examples/slider-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "chat-bubble-demo",
+      "type": "registry:example",
+      "registryDependencies": ["chat-bubble"],
+      "files": [{ "path": "registry/examples/chat-bubble-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "chat-typography-demo",
+      "type": "registry:example",
+      "registryDependencies": ["chat-typography"],
+      "files": [{ "path": "registry/examples/chat-typography-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "tool-call-card-demo",
+      "type": "registry:example",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["tool-call-card"],
+      "files": [{ "path": "registry/examples/tool-call-card-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "chat-input-demo",
+      "type": "registry:example",
+      "registryDependencies": ["chat-input"],
+      "files": [{ "path": "registry/examples/chat-input-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "scroll-area-demo",
+      "type": "registry:example",
+      "registryDependencies": ["scroll-area"],
+      "files": [{ "path": "registry/examples/scroll-area-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "chat-box-demo",
+      "type": "registry:example",
+      "registryDependencies": ["chat-box"],
+      "files": [{ "path": "registry/examples/chat-box-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "textarea-demo",
+      "type": "registry:example",
+      "registryDependencies": ["textarea", "label"],
+      "files": [{ "path": "registry/examples/textarea-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "alert-demo",
+      "type": "registry:example",
+      "registryDependencies": ["alert", "button"],
+      "files": [{ "path": "registry/examples/alert-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "tactical-grid-demo",
+      "type": "registry:example",
+      "registryDependencies": ["tactical-grid"],
+      "files": [{ "path": "registry/examples/tactical-grid-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "calendar-demo",
+      "type": "registry:example",
+      "registryDependencies": ["calendar"],
+      "files": [{ "path": "registry/examples/calendar-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "date-picker-demo",
+      "type": "registry:example",
+      "registryDependencies": ["calendar", "popover", "button"],
+      "dependencies": ["date-fns", "lucide-react"],
+      "files": [{ "path": "registry/examples/date-picker-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "table-demo",
+      "type": "registry:example",
+      "registryDependencies": ["table"],
+      "files": [{ "path": "registry/examples/table-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "data-table-demo",
+      "type": "registry:example",
+      "registryDependencies": ["data-table", "table", "pagination"],
+      "files": [{ "path": "registry/examples/data-table-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "pagination-demo",
+      "type": "registry:example",
+      "registryDependencies": ["pagination"],
+      "files": [{ "path": "registry/examples/pagination-demo.tsx", "type": "registry:example" }]
+    }
+  ]
+}

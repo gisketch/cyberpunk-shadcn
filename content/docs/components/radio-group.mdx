@@ -1,0 +1,38 @@
+---
+title: Radio Group
+description: Tactical radio group built on Base UI Radio primitives
+---
+
+# Radio Group
+
+Tactical radio group built on Base UI Radio primitives. Each item renders as a square 16px indicator that resolves to `brand-core` on selection, with an inner solid 2x2 primary marker, matching the encryption-level selector pattern in `refs/refsswitches.html`.
+
+<ComponentPreview name="radio-group-demo" />
+
+## Installation
+
+<ComponentInstall name="radio-group" />
+
+## Usage
+
+```tsx
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Label } from "@/components/ui/label"
+
+export function Example() {
+  return (
+    <RadioGroup defaultValue="military" orientation="horizontal">
+      <div className="flex items-center gap-2">
+        <RadioGroupItem value="standard" id="enc-standard" />
+        <Label htmlFor="enc-standard">Standard</Label>
+      </div>
+      <div className="flex items-center gap-2">
+        <RadioGroupItem value="military" id="enc-military" />
+        <Label htmlFor="enc-military">Military Grade</Label>
+      </div>
+    </RadioGroup>
+  )
+}
+```
+
+Supports `orientation="horizontal" | "vertical"` (defaults to vertical). All other props pass through to the Base UI `RadioGroup` primitive.

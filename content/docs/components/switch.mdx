@@ -1,0 +1,30 @@
+---
+title: Switch
+description: Toggle switch control
+---
+
+# Switch
+
+Tactical toggle control built on Base UI Switch with a chamfered `clip-diagonal-sm` track and primary-lime active state derived from `refs/refsswitches.html`.
+
+<ComponentPreview name="switch-demo" />
+
+## Installation
+
+<ComponentInstall name="switch" />
+
+## Usage
+
+```tsx
+import { Switch } from "@/components/ui/switch"
+import { Label } from "@/components/ui/label"
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2">
+      <Switch id="notifications" />
+      <Label htmlFor="notifications">Enable notifications</Label>
+    </div>
+  )
+}
+```

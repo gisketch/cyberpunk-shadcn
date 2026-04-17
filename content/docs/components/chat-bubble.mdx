@@ -1,0 +1,45 @@
+---
+title: Chat Bubble
+description: Role-aware chat bubble with assistant scanlines and user alignment variants
+---
+
+# Chat Bubble
+
+Asymmetric speech container for agentic chat. `role="assistant"` left-aligns, paints scanlines over `surface-panel-strong`, and anchors a `brand-core` left rail. `role="user"` right-aligns over `surface-panel` with no scanlines.
+
+<ComponentPreview name="chat-bubble-demo" />
+
+## Installation
+
+<ComponentInstall name="chat-bubble" />
+
+## Usage
+
+```tsx
+import {
+  ChatBubble,
+  ChatBubbleContent,
+  ChatBubbleMeta,
+} from "@/components/ui/chat-bubble"
+
+export function Example() {
+  return (
+    <>
+      <ChatBubble role="assistant">
+        <ChatBubbleMeta>SYS_AGENT_01 // 14:02:00</ChatBubbleMeta>
+        <ChatBubbleContent>Initiating perimeter sweep.</ChatBubbleContent>
+      </ChatBubble>
+      <ChatBubble role="user">
+        <ChatBubbleMeta>USER_CMD // 14:03:15</ChatBubbleMeta>
+        <ChatBubbleContent>Focus scan on sector 7G.</ChatBubbleContent>
+      </ChatBubble>
+    </>
+  )
+}
+```
+
+## Parts
+
+- `ChatBubble` — Column container. `role: "user" | "assistant"` drives alignment + surface styling.
+- `ChatBubbleMeta` — Uppercase metadata label (agent id + timestamp).
+- `ChatBubbleContent` — Clipped bubble body. Inherits role from parent.

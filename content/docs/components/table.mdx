@@ -1,0 +1,51 @@
+---
+title: Table
+description: Tactical table primitives for high-density telemetry layouts
+---
+
+# Table
+
+Semantic, unstyled-by-default table primitives with tactical defaults — uppercase mono-style heads, hover rows, and hairline `line-soft` dividers. Drop into any layout; compose with `DataTable` for a full telemetry module.
+
+<ComponentPreview name="table-demo" />
+
+## Installation
+
+<ComponentInstall name="table" />
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+
+export function Example() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>TARGET_ID</TableHead>
+          <TableHead>STATUS</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>TRG-A992-X</TableCell>
+          <TableCell>INTERCEPTED</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  )
+}
+```
+
+## Parts
+
+- `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption` — semantic table primitives.

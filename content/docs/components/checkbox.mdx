@@ -1,0 +1,32 @@
+---
+title: Checkbox
+description: Binary input control
+---
+
+# Checkbox
+
+Square tactical indicator built on Base UI Checkbox: 1px outline transitioning to `brand-core`, solid 2x2 primary marker on checked, zero border-radius.
+
+Toggle checkbox for forms and settings.
+
+<ComponentPreview name="checkbox-demo" />
+
+## Installation
+
+<ComponentInstall name="checkbox" />
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox"
+import { Label } from "@/components/ui/label"
+
+export function Example() {
+  return (
+    <div className="flex items-center gap-2">
+      <Checkbox id="terms" />
+      <Label htmlFor="terms">Accept terms</Label>
+    </div>
+  )
+}
+```

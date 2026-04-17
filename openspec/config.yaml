@@ -1,0 +1,18 @@
+schema: spec-driven
+context: |
+  cyberpunk-ui is a foundation-stage component library built on the shadcn registry distribution model.
+  This repository is both the editable source of the UI library and the Next.js host for documentation and registry payloads.
+  Stack: Bun, Next.js 16 App Router, React 19, Tailwind CSS v4, shadcn base-nova/Base UI primitives, and Fumadocs.
+  Current state is intentionally simple: components are near-default shadcn foundation, proprietary cyberpunk tokens are placeholders, and future work will customize styling and component APIs incrementally.
+rules:
+  proposal:
+    - Keep scope anchored to component library evolution, registry distribution, documentation, and design-token work.
+    - Prefer modifying existing capabilities over creating new ones unless repo boundaries truly change.
+  specs:
+    - Baseline specs describe current foundation behavior only; future aspirations belong in change deltas.
+    - Where interactive Base UI components rely on render-based trigger composition, reflect that requirement explicitly.
+  design:
+    - Preserve shadcn registry distribution and Next-hosted docs architecture unless a change explicitly re-architects them.
+    - Call out consumer impact whenever install URLs, registry item names, or component props change.
+  tasks:
+    - Break work into independently verifiable steps across source components, docs, registry output, and validation.

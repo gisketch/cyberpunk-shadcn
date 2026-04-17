@@ -1,0 +1,44 @@
+---
+title: Dialog
+description: Modal dialog overlay
+---
+
+# Dialog
+
+Modal dialog built on Base UI Dialog primitive.
+
+<ComponentPreview name="dialog-demo" />
+
+## Installation
+
+<ComponentInstall name="dialog" />
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button>Open</Button>} />
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Title</DialogTitle>
+          <DialogDescription>Description</DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  )
+}
+```
+
+Uses `render` prop pattern, not `asChild`.

@@ -1,0 +1,72 @@
+---
+title: Alert
+description: Tactical alert banner with scanlines, glow, and four variants
+---
+
+# Alert
+
+Callout for operator attention. Each variant tints the left accent bar, icon, title, border, and glow. Scanline overlay + diagonal clip for tactical feel.
+
+<ComponentPreview name="alert-demo" />
+
+## Installation
+
+<ComponentInstall name="alert" />
+
+## Usage
+
+```tsx
+import { InfoIcon } from "lucide-react"
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <Alert>
+      <InfoIcon />
+      <AlertTitle>System update available</AlertTitle>
+      <AlertDescription>
+        Patch v2.04.1 ready for deployment.
+      </AlertDescription>
+      <AlertAction>
+        <Button variant="outline" size="sm">Dismiss</Button>
+      </AlertAction>
+    </Alert>
+  )
+}
+```
+
+## Composition
+
+```text
+Alert
+├── Icon (direct child svg)
+├── AlertTitle
+├── AlertDescription
+└── AlertAction
+```
+
+## Variants
+
+- `default` — informational, `brand-core` accent.
+- `warning` — degradation / caution, `signal-alert` accent.
+- `destructive` — breach / critical, `signal-alert` accent with animated pulse bar and secondary diagonal clip.
+- `success` — handshake complete, `brand-core` accent with stronger glow.
+
+```tsx
+<Alert variant="destructive">...</Alert>
+```
+
+## API
+
+| Component | Props |
+| --- | --- |
+| `Alert` | `variant?: "default" \| "warning" \| "destructive" \| "success"` |
+| `AlertTitle` | standard `h5` props |
+| `AlertDescription` | standard `div` props |
+| `AlertAction` | standard `div` props (top-right slot) |

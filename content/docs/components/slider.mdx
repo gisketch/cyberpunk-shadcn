@@ -1,0 +1,67 @@
+---
+title: Slider
+description: Diamond-thumb tactical slider built on Base UI Slider primitives
+---
+
+# Slider
+
+Tactical range input inspired by `refs/refsprogress.html` Kinetic Controls. Renders a squared-off track with a `brand-core` indicator fill and a diamond-cut thumb outlined in the active variant color. Supports `default`, `telemetry`, and `alert` variants.
+
+<ComponentPreview name="slider-demo" />
+
+## Installation
+
+<ComponentInstall name="slider" />
+
+## Usage
+
+```tsx
+import {
+  Slider,
+  SliderControl,
+  SliderIndicator,
+  SliderLabel,
+  SliderThumb,
+  SliderTrack,
+  SliderValue,
+} from "@/components/ui/slider"
+
+export function Example() {
+  return (
+    <Slider defaultValue={78} max={100} step={1}>
+      <div className="flex items-center justify-between mb-2">
+        <SliderLabel>Sensor Sensitivity</SliderLabel>
+        <SliderValue />
+      </div>
+      <SliderControl>
+        <SliderTrack>
+          <SliderIndicator />
+        </SliderTrack>
+        <SliderThumb />
+      </SliderControl>
+    </Slider>
+  )
+}
+```
+
+### Variants
+
+Use `variant="alert"` on the `Slider` root to switch the indicator and thumb accent to `signal-alert` for warning-state telemetry.
+
+### Range
+
+Pass an array to `defaultValue` and render multiple `SliderThumb` components for a range slider.
+
+```tsx
+<Slider defaultValue={[20, 80]} max={100} step={1}>
+  <SliderControl>
+    <SliderTrack>
+      <SliderIndicator />
+    </SliderTrack>
+    <SliderThumb />
+    <SliderThumb />
+  </SliderControl>
+</Slider>
+```
+
+All remaining props pass through to the underlying Base UI `Slider` primitives.

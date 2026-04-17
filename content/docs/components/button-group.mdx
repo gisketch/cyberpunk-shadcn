@@ -1,0 +1,32 @@
+---
+title: Button Group
+description: Tactical segmented control
+---
+
+# Button Group
+
+A tactical segmented control with a chamfered active chip. Use for output levels,
+mode selection, or any exclusive option set. Unlike `Tabs`, it does not render
+associated panels — emits a controlled or uncontrolled string value.
+
+<ComponentPreview name="button-group-demo" />
+
+## Installation
+
+<ComponentInstall name="button-group" />
+
+## Usage
+
+```tsx
+import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
+
+export function Example() {
+  return (
+    <ButtonGroup defaultValue="nominal">
+      <ButtonGroupItem value="min">MIN</ButtonGroupItem>
+      <ButtonGroupItem value="nominal">NOMINAL</ButtonGroupItem>
+      <ButtonGroupItem value="max">MAX</ButtonGroupItem>
+    </ButtonGroup>
+  )
+}
+```

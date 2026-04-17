@@ -1,0 +1,58 @@
+---
+title: Data Table
+description: Module shell for tactical tables with header, module id, and footer slots
+---
+
+# Data Table
+
+A wrapper that dresses a `Table` up as an `INTEL_GRID` module — chamfered clip, brand glow, scanlines overlay, module-ID header, and a footer slot for pagination. Compose freely with `Pagination`.
+
+<ComponentPreview name="data-table-demo" previewClassName="h-[28rem]" />
+
+## Installation
+
+<ComponentInstall name="data-table" />
+
+## Usage
+
+```tsx
+import {
+  DataTable,
+  DataTableFooter,
+  DataTableHeader,
+  DataTableIndicator,
+  DataTableTitle,
+} from "@/components/ui/data-table"
+import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { Pagination, PaginationIndicator, PaginationControls, PaginationNext, PaginationPrevious, PaginationInfo } from "@/components/ui/pagination"
+
+export function Example() {
+  return (
+    <DataTable>
+      <DataTableHeader>
+        <DataTableTitle moduleId="MOD_01">GLOBAL_INTERCEPTS</DataTableTitle>
+        <DataTableIndicator level={2} />
+      </DataTableHeader>
+      <Table>{/* ... */}</Table>
+      <DataTableFooter>
+        <PaginationInfo>SHOWING_ROWS_1_TO_4_OF_1024</PaginationInfo>
+        <Pagination>
+          <PaginationIndicator page={1} total={256} />
+          <PaginationControls>
+            <PaginationPrevious />
+            <PaginationNext active />
+          </PaginationControls>
+        </Pagination>
+      </DataTableFooter>
+    </DataTable>
+  )
+}
+```
+
+## Parts
+
+- `DataTable` — Module shell (clip, scanlines, glow).
+- `DataTableHeader` — Top bar row with `bg-surface-panel-strong/50`.
+- `DataTableTitle` — Module label with optional `moduleId` prefix.
+- `DataTableIndicator` — Three tactical signal bars (`level` 1–3).
+- `DataTableFooter` — Bottom bar for pagination/meta.

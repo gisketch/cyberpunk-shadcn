@@ -1,0 +1,41 @@
+---
+title: Tool Call Card
+description: Card-based chat surface for agent tool calls with status pill and blank content slot
+---
+
+# Tool Call Card
+
+Composable chat surface for rendering agent tool invocations. Wraps `Card` variant `window`, prints `TOOL_CALL: {title}` in the window bar, and exposes a status pill (`live`, `done`, `error`). Content slot is intentionally blank — caller composes telemetry grids, module rows, progress bars, etc.
+
+<ComponentPreview name="tool-call-card-demo" />
+
+## Installation
+
+<ComponentInstall name="tool-call-card" />
+
+## Usage
+
+```tsx
+import { RadarIcon } from "lucide-react"
+
+import { ToolCallCard } from "@/components/ui/tool-call-card"
+
+export function Example() {
+  return (
+    <ToolCallCard
+      title="SHERLOCK_SCAN_V2"
+      status="live"
+      icon={<RadarIcon className="size-4 text-brand-core" />}
+    >
+      {/* custom tool output */}
+    </ToolCallCard>
+  )
+}
+```
+
+## Props
+
+- `title: string` — Tool name rendered after `TOOL_CALL:` prefix.
+- `status?: "live" | "done" | "error"` — Drives the pulse/fill of the status pill.
+- `icon?: ReactNode` — Optional leading icon in the window tab.
+- `children` — Free-form tool payload.

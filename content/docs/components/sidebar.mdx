@@ -1,0 +1,66 @@
+---
+title: Sidebar
+description: Tactical nested navigation rail with modular sidebar primitives
+---
+
+# Sidebar
+
+Tactical side navigation with modular header, item, nested child, and footer action primitives inspired by `refs/refsswitches.html`.
+
+<ComponentPreview name="sidebar-demo" />
+
+## Installation
+
+<ComponentInstall name="sidebar" />
+
+## Usage
+
+```tsx
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarItem,
+  SidebarItemIcon,
+  SidebarItemIndicator,
+  SidebarSubItem,
+  SidebarSubmenu,
+} from "@/components/ui/sidebar"
+
+export function Example() {
+  return (
+    <Sidebar>
+      <SidebarHeader>Header content</SidebarHeader>
+      <SidebarContent>
+        <SidebarItem active href="#">
+          <SidebarItemIcon />
+          <span>Modules</span>
+          <SidebarItemIndicator />
+        </SidebarItem>
+        <SidebarSubmenu>
+          <SidebarSubItem href="#">Sub-Module A</SidebarSubItem>
+        </SidebarSubmenu>
+      </SidebarContent>
+      <SidebarFooter>Footer content</SidebarFooter>
+    </Sidebar>
+  )
+}
+```
+
+## Primitives
+
+- `Sidebar` — Root tactical rail shell
+- `SidebarHeader` — Branding or profile region
+- `SidebarContent` — Main navigation column
+- `SidebarGroup` — Logical item grouping
+- `SidebarItem` — Primary navigation item with hover and active states
+- `SidebarSubmenu` — Nested child item container with guide line
+- `SidebarSubItem` — Child navigation item style
+- `SidebarFooter` — Footer region for actions and utility links
+- `SidebarAction` — Tactical footer CTA button
+
+## Notes
+
+- Use `active` on `SidebarItem` or `SidebarSubItem` for the diagonal highlighted state.
+- Compose nested child items with `SidebarSubmenu` instead of ad hoc bordered wrappers.

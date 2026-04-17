@@ -1,0 +1,52 @@
+---
+title: Pagination
+description: Tactical pagination controls with page indicator and chamfered buttons
+---
+
+# Pagination
+
+Pagination primitives sized for `DataTable` footers or standalone. Ships with a `PG_XX // total` indicator chip, chamfered button hit-targets, and an `active` prop that swaps to the `brand-core` fill.
+
+<ComponentPreview name="pagination-demo" />
+
+## Installation
+
+<ComponentInstall name="pagination" />
+
+## Usage
+
+```tsx
+import {
+  Pagination,
+  PaginationButton,
+  PaginationControls,
+  PaginationIndicator,
+  PaginationInfo,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
+
+export function Example() {
+  return (
+    <Pagination>
+      <PaginationInfo>SHOWING_ROWS_1_TO_4_OF_1024</PaginationInfo>
+      <PaginationIndicator page={1} total={256} />
+      <PaginationControls>
+        <PaginationPrevious />
+        <PaginationButton active>1</PaginationButton>
+        <PaginationButton>2</PaginationButton>
+        <PaginationNext />
+      </PaginationControls>
+    </Pagination>
+  )
+}
+```
+
+## Parts
+
+- `Pagination` — Nav container (`role="navigation"`).
+- `PaginationInfo` — Range label (e.g. `SHOWING_ROWS_1_TO_4_OF_1024`).
+- `PaginationIndicator` — `PG_XX // total` chip.
+- `PaginationControls` — Flex row of buttons.
+- `PaginationButton` — Page number button. Use `active` for the current page.
+- `PaginationPrevious`, `PaginationNext` — Chevron buttons with accessible labels.

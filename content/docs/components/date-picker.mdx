@@ -1,0 +1,67 @@
+---
+title: Date Picker
+description: Popover-anchored date picker built from Calendar and Popover
+---
+
+# Date Picker
+
+A date picker is composed from the `Popover` and `Calendar` components — there is no dedicated root. This matches the shadcn convention and keeps trigger styling fully controllable via `Button`.
+
+<ComponentPreview name="date-picker-demo" />
+
+## Installation
+
+<ComponentInstall name="date-picker-demo" />
+
+The date picker requires both `popover` and `calendar`:
+
+```bash
+npx shadcn@latest add popover calendar
+```
+
+## Usage
+
+```tsx
+"use client"
+
+import * as React from "react"
+import { format } from "date-fns"
+import { CalendarIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+
+export function DatePicker() {
+  const [date, setDate] = React.useState<Date | undefined>()
+
+  return (
+    <Popover>
+      <PopoverTrigger
+        render={
+          <Button variant="outline" data-empty={!date}>
+            <CalendarIcon className="size-4" />
+            {date ? format(date, "yyyy.MM.dd") : <span>SELECT_DATE</span>}
+          </Button>
+        }
+      />
+      <PopoverContent className="w-auto p-0">
+        <Calendar mode="single" selected={date} onSelect={setDate} />
+      </PopoverContent>
+    </Popover>
+  )
+}
+```
+
+## Composition
+
+```text
+Popover
+├── PopoverTrigger (renders a Button)
+└── PopoverContent
+    └── Calendar
+```

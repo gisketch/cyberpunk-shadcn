@@ -1,0 +1,34 @@
+---
+title: Tactical Grid
+description: Reusable 24x24 radar grid background overlay
+---
+
+# Tactical Grid
+
+Reusable 24x24 radar grid background overlay backed by the shared `bg-tactical-grid` utility. Paints the tactical canvas used throughout `refs/refsswitches.html` without per-page CSS duplication.
+
+<ComponentPreview name="tactical-grid-demo" />
+
+## Installation
+
+<ComponentInstall name="tactical-grid" />
+
+## Usage
+
+```tsx
+import { TacticalGrid } from "@/components/ui/tactical-grid"
+
+export function Example() {
+  return (
+    <div className="relative h-64 overflow-hidden bg-surface-sunken">
+      <TacticalGrid strong />
+      <div className="relative z-10">/* content */</div>
+    </div>
+  )
+}
+```
+
+Props:
+
+- `fixed?: boolean` — renders with `fixed` positioning instead of `absolute` for a full-viewport overlay.
+- `strong?: boolean` — doubles grid opacity for higher-contrast backgrounds.

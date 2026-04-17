@@ -1,0 +1,44 @@
+---
+title: Textarea
+description: Tactical textarea with diagonal clip and signal-alert invalid state
+---
+
+# Textarea
+
+Multi-line tactical text input. Squared surface with a bottom-right `clip-diagonal-br` cut, `brand-core` focus accent, and `signal-alert` invalid state.
+
+<ComponentPreview name="textarea-demo" />
+
+## Installation
+
+<ComponentInstall name="textarea" />
+
+## Usage
+
+```tsx
+import { Textarea } from "@/components/ui/textarea"
+import { Label } from "@/components/ui/label"
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-2 max-w-sm">
+      <Label htmlFor="brief">MISSION_BRIEF</Label>
+      <Textarea id="brief" placeholder="Log encrypted transmission payload..." />
+    </div>
+  )
+}
+```
+
+### Disabled
+
+```tsx
+<Textarea disabled placeholder="Channel locked" />
+```
+
+### Invalid
+
+```tsx
+<Textarea aria-invalid placeholder="Syntax error" />
+```
+
+All remaining props pass through to the native `<textarea>` element.

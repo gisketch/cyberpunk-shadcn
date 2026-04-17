@@ -1,0 +1,45 @@
+---
+title: Breadcrumb
+description: Tactical pathfinding trail
+---
+
+# Breadcrumb
+
+A tactical breadcrumb trail patterned after the `ref1.html` Pathfinding module —
+muted intermediate links with a lime, underlined current-node indicator. Built as
+plain semantic markup, no primitive.
+
+<ComponentPreview name="breadcrumb-demo" />
+
+## Installation
+
+<ComponentInstall name="breadcrumb" />
+
+## Usage
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+
+export function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">MAIN_GRID</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>CURRENT_NODE</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  )
+}
+```

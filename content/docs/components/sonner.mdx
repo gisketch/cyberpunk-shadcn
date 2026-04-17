@@ -1,0 +1,35 @@
+---
+title: Sonner
+description: Toast notifications
+---
+
+# Sonner
+
+Tactical toast notifications via Sonner, themed with severity-keyed left-accent borders (lime for success, alert for error) and uppercase HUD headline typography.
+
+Toast notification system powered by Sonner.
+
+<ComponentPreview name="sonner-demo" />
+
+## Installation
+
+<ComponentInstall name="sonner" />
+
+## Usage
+
+Add `<Toaster />` to your root layout, then use `toast()`:
+
+```tsx
+import { toast } from "sonner"
+import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return (
+    <Button onClick={() => toast.success("Success!")}>
+      Show Toast
+    </Button>
+  )
+}
+```
+
+Available methods: `toast.success()`, `toast.error()`, `toast.info()`, `toast.warning()`.

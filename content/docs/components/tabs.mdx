@@ -1,0 +1,36 @@
+---
+title: Tabs
+description: Tabbed navigation
+---
+
+# Tabs
+
+Tactical tabs patterned after the `ref1.html` Pathfinding module. Active trigger
+lifts into a `surface-panel-strong` chip with a lime top-bar + chamfered
+`clip-diagonal-sm` corner. For segmented-control-only needs (no panels), use
+[`ButtonGroup`](./button-group) instead.
+
+<ComponentPreview name="tabs-demo" />
+
+## Installation
+
+<ComponentInstall name="tabs" />
+
+## Usage
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+
+export function Example() {
+  return (
+    <Tabs defaultValue="primary">
+      <TabsList>
+        <TabsTrigger value="primary">Primary</TabsTrigger>
+        <TabsTrigger value="meta">Meta</TabsTrigger>
+      </TabsList>
+      <TabsContent value="primary">Primary dataset</TabsContent>
+      <TabsContent value="meta">Meta log</TabsContent>
+    </Tabs>
+  )
+}
+```

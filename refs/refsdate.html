@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Spectre Temporal Interfaces</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ff7351",
+                        "on-tertiary-container": "#525763",
+                        "on-background": "#ffffff",
+                        "primary-fixed": "#bdfc00",
+                        "surface-container-low": "#131313",
+                        "surface-bright": "#2c2c2c",
+                        "on-tertiary": "#5a5f6c",
+                        "surface-tint": "#eaffb8",
+                        "on-surface-variant": "#ababab",
+                        "outline-variant": "#484848",
+                        "inverse-primary": "#4c6800",
+                        "secondary-container": "#45474c",
+                        "primary": "#eaffb8",
+                        "on-surface": "#ffffff",
+                        "secondary-fixed": "#e2e2e8",
+                        "tertiary-fixed": "#e9edfd",
+                        "secondary": "#e2e2e8",
+                        "on-primary-fixed-variant": "#4c6800",
+                        "secondary-dim": "#d3d4da",
+                        "background": "#0e0e0e",
+                        "on-error-container": "#ffd2c8",
+                        "on-primary-container": "#445d00",
+                        "tertiary-dim": "#dbdfef",
+                        "tertiary-fixed-dim": "#dbdfef",
+                        "error-container": "#b92902",
+                        "surface-container-lowest": "#000000",
+                        "surface-container-highest": "#262626",
+                        "surface-container-high": "#1f1f1f",
+                        "on-secondary-container": "#cfd0d6",
+                        "on-primary-fixed": "#354900",
+                        "tertiary-container": "#e6ebfa",
+                        "on-tertiary-fixed-variant": "#5e626f",
+                        "outline": "#757575",
+                        "on-secondary-fixed": "#3d3f44",
+                        "error-dim": "#d53d18",
+                        "inverse-surface": "#f9f9f9",
+                        "surface-dim": "#0e0e0e",
+                        "on-primary": "#4b6600",
+                        "surface": "#0e0e0e",
+                        "inverse-on-surface": "#555555",
+                        "tertiary": "#f9f9ff",
+                        "primary-container": "#bdfc00",
+                        "secondary-fixed-dim": "#d3d4da",
+                        "on-secondary-fixed-variant": "#5a5b61",
+                        "on-tertiary-fixed": "#414652",
+                        "surface-variant": "#262626",
+                        "on-secondary": "#505257",
+                        "surface-container": "#191919",
+                        "primary-fixed-dim": "#b1ed00",
+                        "on-error": "#450900",
+                        "primary-dim": "#b1ed00"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px",
+                        "sm": "0px",
+                        "md": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "2xl": "0px",
+                        "3xl": "0px",
+                        "full": "0px"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Kinetic Observer Utilities */
+        .clip-diagonal { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); }
+        .clip-diagonal-tl-br { clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+        .scanlines { background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(189, 252, 0, 0.03) 1px, rgba(189, 252, 0, 0.03) 2px); }
+        .glow-primary { box-shadow: 0 0 24px rgba(189, 252, 0, 0.05); }
+        .glow-active { box-shadow: 0 0 12px rgba(189, 252, 0, 0.3); }
+        .bracket-corners { position: relative; }
+        .bracket-corners::before, .bracket-corners::after { content: ''; position: absolute; width: 8px; height: 8px; border: 1px solid theme('colors.primary'); border-radius: 0; pointer-events: none; }
+        .bracket-corners::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+        .bracket-corners::after { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+        .tactical-grid {
+            background-size: 24px 24px;
+            background-image:
+                linear-gradient(to right, rgba(72, 72, 72, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(72, 72, 72, 0.05) 1px, transparent 1px);
+        }
+
+        .flicker-on-hover:hover { animation: flicker 0.15s infinite; }
+        @keyframes flicker {
+            0% { opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body overflow-hidden flex tactical-grid">
+<!-- SideNavBar -->
+<nav class="bg-surface text-primary font-headline text-xs font-medium uppercase tracking-widest docked left-0 h-full w-64 border-r border-outline-variant/20 background-shift bg-surface-container-low flat no shadows flex flex-col h-screen fixed left-0 top-0 pt-16 pb-4 z-40">
+<div class="px-6 pb-8">
+<h2 class="text-lg font-bold text-primary tracking-tighter">SECTOR_7_INTEL</h2>
+<p class="text-[10px] text-on-surface-variant tracking-widest mt-1">STATUS: ENCRYPTED</p>
+</div>
+<div class="flex-1 flex flex-col gap-1 w-full">
+<!-- Active Tab: CHRONO_MAP -->
+<a class="flex items-center gap-4 bg-primary text-black font-bold px-6 py-3 clip-diagonal w-[95%]" href="#">
+<span class="material-symbols-outlined text-[18px]">calendar_view_day</span>
+                CHRONO_MAP
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:bg-surface-container-high hover:border-l-4 hover:border-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">date_range</span>
+                RANGE_PICKER
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:bg-surface-container-high hover:border-l-4 hover:border-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">timeline</span>
+                SERIES_ANALYTICS
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:bg-surface-container-high hover:border-l-4 hover:border-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+                EVENT_HORIZON
+            </a>
+<a class="flex items-center gap-4 text-on-surface-variant px-6 py-3 hover:bg-surface-container-high hover:border-l-4 hover:border-primary transition-all" href="#">
+<span class="material-symbols-outlined text-[18px]">folder_managed</span>
+                ARCHIVE
+            </a>
+</div>
+<div class="px-4 w-full mt-auto flex flex-col gap-2">
+<button class="w-full bg-primary/10 border border-primary/30 text-primary py-2 text-[10px] tracking-widest hover:bg-primary hover:text-black transition-colors clip-diagonal">
+                NEW_MISSION_LOG
+            </button>
+<div class="flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-4 text-on-surface-variant px-2 py-2 text-[10px] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">memory</span>
+                    SYS_STATUS
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant px-2 py-2 text-[10px] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">power_settings_new</span>
+                    LOGOUT
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col ml-64 relative z-10">
+<!-- TopAppBar -->
+<header class="bg-surface text-primary font-headline uppercase tracking-tight font-bold docked full-width top-0 border-b border-outline-variant/20 tonal-shift bg-surface-container-low border-b border-white/5 flat no shadows glow-sm glow-primary/5 flex justify-between items-center w-full px-6 py-2 sticky top-0 z-30">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-primary tracking-tighter">SPECTRE_OS_V.4.2</span>
+<nav class="hidden md:flex items-center gap-6 text-sm ml-8">
+<a class="text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors duration-100 py-1" href="#">INTEL</a>
+<a class="text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors duration-100 py-1" href="#">OPS</a>
+<!-- Active Tab: TEMPORAL -->
+<a class="text-primary border-b-2 border-primary pb-1" href="#">TEMPORAL</a>
+<a class="text-on-surface-variant hover:bg-primary/10 hover:text-primary transition-colors duration-100 py-1" href="#">LOGS</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<!-- Search Bar Placeholder -->
+<div class="relative border-b border-outline-variant w-48">
+<span class="material-symbols-outlined absolute right-0 top-1 text-on-surface-variant text-[16px]">search</span>
+<input class="w-full bg-transparent border-none text-xs font-label text-on-surface focus:ring-0 px-0 py-1 placeholder-on-surface-variant/50" placeholder="QUERY..." type="text"/>
+</div>
+<div class="flex items-center gap-3 border-l border-outline-variant/30 pl-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">radar</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">settings_input_component</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">terminal</span></button>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto p-8 relative">
+<div class="grid grid-cols-12 gap-6 max-w-7xl mx-auto">
+<!-- Component 1: CHRONO_MAP -->
+<section class="col-span-12 lg:col-span-7 bg-surface-container-low border border-outline-variant/15 p-6 relative bracket-corners glow-primary scanlines clip-diagonal-tl-br">
+<div class="absolute top-2 left-2 text-[9px] font-label text-on-surface-variant tracking-widest">MOD_ID: CHR-09.2A</div>
+<header class="flex justify-between items-end mb-6 mt-2 border-b border-outline-variant/20 pb-2">
+<h3 class="font-headline text-2xl font-bold text-primary tracking-tighter uppercase">CHRONO_MAP</h3>
+<div class="flex items-center gap-2 text-sm font-label text-on-surface-variant">
+<button class="hover:text-primary"><span class="material-symbols-outlined text-[16px]">chevron_left</span></button>
+<span class="text-on-surface tracking-widest">NOVEMBER 2042</span>
+<button class="hover:text-primary"><span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</header>
+<div class="grid grid-cols-7 gap-1 text-center font-label text-xs mb-2 text-on-surface-variant border-b border-outline-variant/20 pb-2">
+<div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+</div>
+<div class="grid grid-cols-7 gap-1 font-label text-sm">
+<!-- Empty slots -->
+<div class="aspect-square p-2 border border-outline-variant/5 text-on-surface-variant/30 flex items-start">26</div>
+<div class="aspect-square p-2 border border-outline-variant/5 text-on-surface-variant/30 flex items-start">27</div>
+<div class="aspect-square p-2 border border-outline-variant/5 text-on-surface-variant/30 flex items-start">28</div>
+<div class="aspect-square p-2 border border-outline-variant/5 text-on-surface-variant/30 flex items-start">29</div>
+<div class="aspect-square p-2 border border-outline-variant/5 text-on-surface-variant/30 flex items-start">30</div>
+<div class="aspect-square p-2 border border-outline-variant/5 text-on-surface-variant/30 flex items-start">31</div>
+<!-- Active month -->
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">01</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer relative">
+                            02
+                            <!-- Selected Range Start -->
+<div class="absolute inset-0 bg-primary/10 border-l border-t border-b border-primary/50 pointer-events-none"></div>
+</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer relative">
+                            03
+                            <!-- Selected Range Middle -->
+<div class="absolute inset-0 bg-primary/10 border-t border-b border-primary/50 pointer-events-none"></div>
+<div class="absolute top-1/2 left-0 right-0 h-px bg-primary/50 z-10"></div>
+</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer relative">
+                            04
+                            <!-- Selected Range End -->
+<div class="absolute inset-0 bg-primary/10 border-r border-t border-b border-primary/50 pointer-events-none"></div>
+<div class="absolute top-1/2 left-0 w-1/2 h-px bg-primary/50 z-10"></div>
+<div class="absolute top-1/2 left-1/2 w-2 h-2 bg-primary rounded-full transform -translate-x-1/2 -translate-y-1/2 z-20 shadow-[0_0_8px_#BFFF00]"></div>
+</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">05</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">06</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">07</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">08</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">09</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">10</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">11</div>
+<!-- Current Day -->
+<div class="aspect-square p-2 bg-primary text-black font-bold flex flex-col justify-between items-start cursor-pointer glow-active relative">
+<span>12</span>
+<span class="text-[8px] tracking-tighter opacity-80 uppercase">Active</span>
+<div class="absolute bottom-1 right-1 w-1.5 h-1.5 bg-black animate-pulse"></div>
+</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">13</div>
+<div class="aspect-square p-2 bg-surface border border-outline-variant/10 text-on-surface flex items-start hover:border-primary/50 cursor-pointer">14</div>
+<!-- Rest of month abbreviated for visual cleanliness -->
+</div>
+</section>
+<!-- Component 2: RANGE_PICKER -->
+<section class="col-span-12 lg:col-span-5 bg-surface-container-high border border-outline-variant/15 p-6 relative bracket-corners flex flex-col clip-diagonal">
+<div class="absolute top-2 left-2 text-[9px] font-label text-on-surface-variant tracking-widest">MOD_ID: RNG-44.X</div>
+<h3 class="font-headline text-lg font-bold text-on-surface tracking-tighter uppercase mb-6 mt-2">MISSION WINDOW</h3>
+<div class="flex flex-col gap-6 flex-1">
+<div class="flex items-center gap-4 w-full relative">
+<div class="flex-1 border-b border-outline-variant hover:border-primary focus-within:border-primary transition-colors relative">
+<label class="text-[10px] font-label text-on-surface-variant uppercase mb-1 block">T-START (ALPHA)</label>
+<input class="w-full bg-transparent border-none text-sm font-label text-primary focus:ring-0 px-0 py-1" type="text" value="2042-11-02 04:00"/>
+<div class="absolute bottom-[-1px] left-0 w-2 h-[2px] bg-primary"></div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">sync_alt</span>
+<div class="flex-1 border-b border-outline-variant hover:border-primary focus-within:border-primary transition-colors relative">
+<label class="text-[10px] font-label text-on-surface-variant uppercase mb-1 block">T-END (OMEGA)</label>
+<input class="w-full bg-transparent border-none text-sm font-label text-primary focus:ring-0 px-0 py-1" type="text" value="2042-11-04 18:30"/>
+<div class="absolute bottom-[-1px] right-0 w-2 h-[2px] bg-primary"></div>
+</div>
+</div>
+<!-- Scanline Window Viz -->
+<div class="w-full h-16 border border-outline-variant/20 mt-auto relative flex items-center bg-surface-container-low">
+<div class="absolute left-[15%] right-[25%] h-full bg-primary/10 scanlines border-l border-r border-primary/50 flex items-center justify-center">
+<span class="text-[10px] font-label text-primary tracking-widest bg-background/80 px-2 py-0.5">62.5 HOURS</span>
+</div>
+<!-- Timeline markers -->
+<div class="absolute top-0 bottom-0 left-[15%] w-px bg-primary"></div>
+<div class="absolute top-0 bottom-0 right-[25%] w-px bg-primary"></div>
+</div>
+</div>
+</section>
+<!-- Component 3: EVENT_HORIZON -->
+<section class="col-span-12 md:col-span-6 bg-surface-container-low border border-outline-variant/15 p-6 relative bracket-corners flex flex-col items-center justify-center min-h-[300px]">
+<div class="absolute top-2 left-2 text-[9px] font-label text-on-surface-variant tracking-widest">MOD_ID: EVT-01.Z</div>
+<h3 class="font-headline text-sm font-bold text-on-surface-variant tracking-tighter uppercase absolute top-6 left-6">EVENT_HORIZON // SYNC</h3>
+<!-- Fake Radial UI -->
+<div class="relative w-48 h-48 rounded-full border border-outline-variant/30 flex items-center justify-center mt-6">
+<!-- Outer tick marks (simulated with bg pattern) -->
+<div class="absolute inset-0 rounded-full border-[4px] border-dashed border-outline-variant/20"></div>
+<!-- Inner Dial -->
+<div class="relative w-36 h-36 rounded-full border border-outline-variant/50 bg-surface flex items-center justify-center shadow-[inset_0_0_20px_rgba(0,0,0,0.8)]">
+<div class="absolute top-2 text-[10px] font-label text-primary">24</div>
+<div class="absolute bottom-2 text-[10px] font-label text-on-surface-variant">12</div>
+<div class="absolute right-2 text-[10px] font-label text-on-surface-variant">06</div>
+<div class="absolute left-2 text-[10px] font-label text-on-surface-variant">18</div>
+<!-- Center Readout -->
+<div class="text-center">
+<div class="text-2xl font-headline font-bold text-primary tracking-tighter">04:30</div>
+<div class="text-[9px] font-label text-on-surface-variant tracking-widest">UTC-ZULU</div>
+</div>
+<!-- Tactical Hand -->
+<div class="absolute w-1/2 h-[2px] bg-primary right-1/2 transform origin-right rotate-[210deg] shadow-[0_0_8px_#BFFF00]">
+<div class="absolute left-0 top-1/2 transform -translate-y-1/2 w-2 h-2 bg-black border border-primary clip-diagonal"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Component 4: SERIES_ANALYTICS -->
+<section class="col-span-12 md:col-span-6 bg-surface-container-high border border-outline-variant/15 p-6 relative bracket-corners flex flex-col clip-diagonal">
+<div class="absolute top-2 left-2 text-[9px] font-label text-on-surface-variant tracking-widest">MOD_ID: ANA-77.B</div>
+<h3 class="font-headline text-sm font-bold text-on-surface-variant tracking-tighter uppercase mb-8 mt-2">SERIES_ANALYTICS</h3>
+<div class="flex-1 flex flex-col justify-center gap-8 relative">
+<!-- Scrubber Track -->
+<div class="h-1 w-full bg-outline-variant/30 relative">
+<!-- Active Progress -->
+<div class="absolute top-0 left-0 h-full w-[65%] bg-primary shadow-[0_0_10px_#BFFF00]"></div>
+<!-- Scrubber Handle -->
+<div class="absolute top-1/2 left-[65%] transform -translate-x-1/2 -translate-y-1/2 w-3 h-6 bg-black border border-primary clip-diagonal cursor-ew-resize"></div>
+<!-- Key Event Markers -->
+<div class="absolute top-1/2 left-[20%] transform -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-on-surface rounded-none rotate-45 border border-black"></div>
+<div class="absolute top-1/2 left-[45%] transform -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-error rounded-none rotate-45 border border-black glow-error"></div>
+<div class="absolute top-1/2 left-[85%] transform -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-outline-variant rounded-none rotate-45 border border-black"></div>
+</div>
+<!-- Data Labels -->
+<div class="flex justify-between w-full text-[10px] font-label text-on-surface-variant uppercase">
+<span>T-MINUS 12H</span>
+<span class="text-primary font-bold">CURRENT_POS</span>
+<span>T-PLUS 12H</span>
+</div>
+<!-- Mini Telemetry -->
+<div class="flex gap-4 mt-4 border-t border-outline-variant/20 pt-4">
+<div>
+<div class="text-[9px] font-label text-on-surface-variant">VELOCITY</div>
+<div class="text-sm font-headline text-on-surface">3,402 K/S</div>
+</div>
+<div class="w-px bg-outline-variant/30"></div>
+<div>
+<div class="text-[9px] font-label text-on-surface-variant">DRIFT_VAR</div>
+<div class="text-sm font-headline text-primary">0.004%</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,31 @@
+---
+title: Badge
+description: Small status or label indicator
+---
+
+# Badge
+
+Compact tactical status chip for system state, labels, and alert markers.
+
+<ComponentPreview name="badge-demo" />
+
+## Installation
+
+<ComponentInstall name="badge" />
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge"
+
+export function Example() {
+  return <Badge>Live Feed</Badge>
+}
+```
+
+## Variants
+
+- `default` — Live / active status emphasis
+- `secondary` — Muted standby status
+- `destructive` — Critical or alert status
+- `outline` — Neutral framed status
