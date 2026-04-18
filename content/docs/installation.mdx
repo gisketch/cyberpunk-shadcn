@@ -1,5 +1,158 @@
 ---
 title: Installation
+description: Install cyberpunk-shadcn components into a Next.js + Tailwind v4 project
+---
+
+# Installation
+
+cyberpunk-shadcn components are distributed through the [shadcn CLI](https://ui.shadcn.com/docs/cli). Source is copied into your project; there is no runtime package to import.
+
+## Prerequisites
+
+- **Bun** (or Node 18+)
+- A **Next.js 14+** project
+- **Tailwind CSS v4** configured with the `@theme inline` CSS-first setup
+
+If you don't have a project yet:
+
+```bash
+bunx create-next-app@latest my-app
+cd my-app
+```
+
+## Step 1 — Initialize shadcn
+
+Run the shadcn initializer. Pick **base-nova** (Base UI primitives) when prompted.
+
+```bash
+bunx shadcn@latest init
+```
+
+This creates `components.json`, sets up `app/globals.css`, and installs Tailwind + utilities.
+
+## Step 2 — Install the cyberpunk theme (required, one-time)
+
+> **Important.** `shadcn add` only copies component source files. It does **not** inject CSS variables or Tailwind utilities. Components in this library depend on a theme layer (brand tokens, clip-paths, scanlines, tactical grid, custom scrollbar, card/window shells). You must copy this layer into your `globals.css` **before** adding components, or the output will render unstyled.
+
+Open the source on GitHub:
+
+[github.com/gisketch/cyberpunk-shadcn/blob/main/app/globals.css](https://github.com/gisketch/cyberpunk-shadcn/blob/main/app/globals.css)
+
+Copy the block that starts with:
+
+```css
+/* ---------------------------------------------------------------------------
+ * cyberpunk-ui foundation tokens
+ * ...
+ * ------------------------------------------------------------------------- */
+```
+
+...and paste everything from that comment to the end of the file into your own `app/globals.css`.
+
+Your `globals.css` should end up ordered like this:
+
+```css
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Your existing shadcn @theme inline { ... } */
+/* Your existing :root / .dark shadcn variables */
+
+/* ========== PASTE CYBERPUNK BLOCK HERE ========== */
+/* cyberpunk-ui foundation tokens → @theme inline → @layer utilities → @keyframes */
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; }
+}
+```
+
+## Step 3 — Enable dark mode
+
+Most components assume `.dark` on `<html>`. The easiest wiring uses `next-themes`:
+
+```bash
+bun add next-themes
+```
+
+```tsx
+// app/layout.tsx
+import { ThemeProvider } from "next-themes"
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="dark">
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}
+```
+
+## Step 4 — Add components
+
+Install any component by its registry URL. Dependencies (npm packages and other registry items) are resolved automatically.
+
+```bash
+bunx shadcn@latest add https://raw.githubusercontent.com/gisketch/cyberpunk-shadcn/main/public/r/button.json
+bunx shadcn@latest add https://raw.githubusercontent.com/gisketch/cyberpunk-shadcn/main/public/r/card.json
+bunx shadcn@latest add https://raw.githubusercontent.com/gisketch/cyberpunk-shadcn/main/public/r/form.json
+```
+
+Component source is written to `components/ui/<name>.tsx`. Edit it freely — you own the code.
+
+## Registry URL
+
+The registry root is:
+
+```
+https://raw.githubusercontent.com/gisketch/cyberpunk-shadcn/main/public/r/
+```
+
+Append `<name>.json` for any item listed in the docs sidebar.
+
+### Alternative hosts
+
+If the repo is also deployed (GitHub Pages / Vercel), any of these work:
+
+| Host | URL pattern |
+| --- | --- |
+| Raw GitHub | `https://raw.githubusercontent.com/gisketch/cyberpunk-shadcn/main/public/r/<name>.json` |
+| GitHub Pages | `https://gisketch.github.io/cyberpunk-shadcn/r/<name>.json` |
+| Vercel | `https://<project>.vercel.app/r/<name>.json` |
+
+All three serve the same JSON artefacts.
+
+## Troubleshooting
+
+### Components render unstyled / missing custom classes
+
+You skipped **Step 2**. Classes like `clip-diagonal-tab`, `bg-tactical-grid`, `scanlines-overlay`, `cp-card-shell`, `scrollbar-tactical`, `glow-brand`, and tokens like `bg-surface-panel`, `text-brand-core`, `border-line-soft` are defined in the theme block.
+
+### Colors look wrong / everything is grey
+
+Add `class="dark"` to your `<html>` element (or wire up `next-themes`). Tokens assume a dark-first palette.
+
+### `shadcn add` fails to resolve dependencies
+
+Ensure your `components.json` has `"style": "base-nova"` and that `cssVariables: true`. Re-run `bunx shadcn@latest init` if needed.
+
+## Manual installation
+
+You can always copy source files directly:
+
+1. Browse components at [`components/ui/`](https://github.com/gisketch/cyberpunk-shadcn/tree/main/components/ui) on GitHub.
+2. Copy the file into your own `components/ui/`.
+3. Install any listed npm dependencies manually.
+4. Copy `lib/utils.ts` if you don't already have `cn()`.
+---
+title: Installation
 description: Setup shadcn CLI and install cyberpunk-ui components
 ---
 

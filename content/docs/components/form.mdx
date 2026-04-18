@@ -1,5 +1,129 @@
 ---
 title: Form
+description: react-hook-form + zod bindings with full cyberpunk control set
+---
+
+# Form
+
+Form composes `react-hook-form` + `zod` with tactical control primitives: `Input`, `Textarea`, `Select`, `RadioGroup`, `Checkbox`, `Switch`, `Slider`, and `Calendar` via `Popover`. Each field renders through `FormField` → `FormItem` → `FormControl`, with `FormLabel`, `FormDescription`, and `FormMessage` stitching accessible labels + live validation errors.
+
+## Deployment Form
+
+Kitchen-sink form covering every supported control type.
+
+<ComponentPreview name="form-demo" />
+
+## Authentication
+
+Login pattern: icon-prefixed `Input`, password field, and `Checkbox` toggle.
+
+<ComponentPreview name="form-auth-demo" />
+
+## Preferences Panel
+
+`Select`, `Slider`, and `Switch` rows inside bordered tactical tiles.
+
+<ComponentPreview name="form-preferences-demo" />
+
+## Installation
+
+<ComponentInstall name="form" />
+
+## Usage
+
+```tsx
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+
+const schema = z.object({
+  callsign: z.string().min(2),
+})
+
+export function Example() {
+  const form = useForm<z.infer<typeof schema>>({
+    resolver: zodResolver(schema),
+    defaultValues: { callsign: "" },
+  })
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit((data) => console.log(data))}>
+        <FormField
+          control={form.control}
+          name="callsign"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Callsign</FormLabel>
+              <FormControl>
+                <Input {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <Button type="submit">Submit</Button>
+      </form>
+    </Form>
+  )
+}
+```
+
+## Patterns
+
+### Controlled primitives
+
+`Select`, `RadioGroup`, `Switch`, `Checkbox`, and `Slider` are controlled via `field.value` + `field.onChange`. For `Slider`, unwrap array values when `step` is scalar:
+
+```tsx
+<Slider
+  value={field.value}
+  onValueChange={(v) => field.onChange(Array.isArray(v) ? v[0] : v)}
+/>
+```
+
+### Checkbox groups
+
+Use nested `FormField` with the same `name` to wire a multi-select set of checkboxes. Toggle by splicing the current array value:
+
+```tsx
+onCheckedChange={(checked) => {
+  const next = checked
+    ? [...(field.value ?? []), id]
+    : (field.value ?? []).filter((v) => v !== id)
+  field.onChange(next)
+}}
+```
+
+### Date field
+
+`Popover` + `Calendar` wired through a `Button` trigger, with `data-empty` driving placeholder styling.
+
+### Boolean with acknowledgement
+
+Use `.refine((v) => v === true, { message })` on `z.boolean()` for ROE / terms checkboxes.
+
+## Parts
+
+- `Form` — Provider + context. Spread `...useForm()` return.
+- `FormField` — `name`-bound render prop returning a `FormItem`.
+- `FormItem` — Row wrapper; supplies aria ids to children.
+- `FormLabel` — Accessible label, error-colored when invalid.
+- `FormControl` — Slot for the input; forwards aria-invalid + ids.
+- `FormDescription` — Helper text.
+- `FormMessage` — Renders current `fieldState.error.message`.
+---
+title: Form
 description: react-hook-form bindings with validation
 ---
 

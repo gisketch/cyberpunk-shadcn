@@ -370,8 +370,36 @@
     {
       "name": "form-demo",
       "type": "registry:example",
-      "registryDependencies": ["form", "input", "button"],
+      "dependencies": ["date-fns", "lucide-react", "sonner"],
+      "registryDependencies": [
+        "form",
+        "input",
+        "textarea",
+        "button",
+        "checkbox",
+        "switch",
+        "select",
+        "radio-group",
+        "label",
+        "slider",
+        "calendar",
+        "popover"
+      ],
       "files": [{ "path": "registry/examples/form-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "form-auth-demo",
+      "type": "registry:example",
+      "dependencies": ["lucide-react", "sonner"],
+      "registryDependencies": ["form", "input", "button", "checkbox"],
+      "files": [{ "path": "registry/examples/form-auth-demo.tsx", "type": "registry:example" }]
+    },
+    {
+      "name": "form-preferences-demo",
+      "type": "registry:example",
+      "dependencies": ["sonner"],
+      "registryDependencies": ["form", "select", "slider", "switch", "button"],
+      "files": [{ "path": "registry/examples/form-preferences-demo.tsx", "type": "registry:example" }]
     },
     {
       "name": "input-demo",
